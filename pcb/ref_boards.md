@@ -32,7 +32,8 @@ The keepouts remove about 44% of the copper area. The remaining copper is one un
 
 ## Parts for each board
 
-- One M2 x 8 mm stainless screw, one stainless nut and two 5 mm stainless washers.
+- One M2 x 8 mm stainless screw and two 5 mm stainless washers.
+- One M2 all-metal stainless lock nut, or a plain stainless nut with a stainless spring washer. Do not use a nylon-insert nut. Nylon softens at oven temperature.
 - One short piece of stainless wire, about 0.5 mm thick, for the cable tie.
 - Four M3 metal standoffs, 10 mm or longer, with screws. Heads and washers must be 9 mm wide or less.
 
@@ -41,7 +42,7 @@ The keepouts remove about 44% of the copper area. The remaining copper is one un
 1. Lay the cable on the top side, from the CABLE edge to the first 3 mm hole.
 2. Pass the bead end down through the first 3 mm hole and up through the second. The mini plug does not fit through.
 3. Put the bead on the bare copper, on the side of the M2 hole nearest the cable.
-4. Clamp the bead with the M2 screw and a washer. Put the second washer and the nut on the bottom.
+4. Clamp the bead with the M2 screw and a washer. Put the second washer and the nut on the bottom. If you use a spring washer, put it between that washer and the nut.
 5. Put a short piece of bare wire of the bead's thickness under the opposite side of the washer. It keeps the washer level.
 6. Pass the stainless wire through the two lacing holes and twist it over the cable braid.
 7. Mount the board on its standoffs.
@@ -50,6 +51,16 @@ The keepouts remove about 44% of the copper area. The remaining copper is one un
 Do not use solder or solder paste. It melts in use.
 
 The bead, the clamp screw and all board copper are connected. Keep the clamp screw and nut away from the chassis.
+
+## Clamp checks
+
+The clamp can loosen as the board heats and cools. A loose bead reads closer to air temperature, so the firmware gets a wrong board temperature. The firmware does not always detect this.
+
+1. Do every check with the oven off and the board at room temperature.
+2. Retighten the clamp after each of the first three runs.
+3. Check the clamp before every later session. The bead must not move when you pull lightly on the cable between the bead and the nearest weave hole.
+4. If the bead moved, seat it on the bare copper again and tighten the clamp.
+5. After any adjustment, repeat the multimeter check from the assembly steps.
 
 ## Heat capacity
 
@@ -71,6 +82,7 @@ The calculation uses 1.85 J/(cm³ K) for FR4 and 3.45 J/(cm³ K) for copper. The
 
 ## Limits
 
+- The clamp presses on FR4, which softens above its glass transition. The loss of clamp force over repeated runs is not measured. Three runs is a starting point, not a tested interval.
 - The laminates have a glass transition near 175-190 °C. Repeated runs to 250 °C age them. Inspect for blisters and dark areas, and replace the board when they appear.
 - The metal standoffs carry heat between the board corners and the chassis. The effect on the reading is not measured.
 
