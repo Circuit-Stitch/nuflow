@@ -1,6 +1,6 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "f4b408fa-d3c3-5fb9-a439-0150e47311e4") (paper "A4")
-(title_block (title "Nuflow three-section reference board") (rev "A") (comment 1 "Holds three type K beads inside the reflow oven"))
+(title_block (title "Nuflow three-section reference board") (rev "1") (comment 1 "Holds three type K beads inside the reflow oven"))
 (lib_symbols (symbol "nuflow_ref:UnplatedHole" (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
 (property "Reference" "H" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
 (property "Value" "UnplatedHole" (at 0 -5.08 0) (effects (font (size 1.27 1.27))))

@@ -24,6 +24,10 @@ $CLI pcb render --side top --rotate "-40,0,-35" --perspective --quality high --u
 $CLI pcb export gerbers --layers F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.SilkS,B.SilkS,Edge.Cuts \
   --subtract-soldermask --no-netlist -o "$T/g/" tc_reader.kicad_pcb
 $CLI pcb export drill --format excellon --excellon-units mm -o "$T/g/" tc_reader.kicad_pcb
-rm -f gerbers/tc_reader_oshpark.zip
-(cd "$T/g" && zip -q -X tc_reader_oshpark.zip *) && mv "$T/g/tc_reader_oshpark.zip" gerbers/
-unzip -l gerbers/tc_reader_oshpark.zip
+# The zip name includes the revision from the board's title block.
+REV=$(sed -n 's/^[[:space:]]*(rev "\(.*\)")$/\1/p' tc_reader.kicad_pcb | head -1)
+[ -n "$REV" ] || { echo "tc_reader.kicad_pcb has no revision in its title block." >&2; exit 1; }
+ZIP=tc_reader_rev${REV}_oshpark.zip
+rm -f "gerbers/$ZIP"
+(cd "$T/g" && zip -q -X "$ZIP" *) && mv "$T/g/$ZIP" gerbers/
+unzip -l "gerbers/$ZIP"

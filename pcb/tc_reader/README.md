@@ -76,13 +76,13 @@ If the reading falls when the bead warms up, the polarity is reversed.
 
 ## Files
 
-| Path                            | Contents                              |
-|---------------------------------|---------------------------------------|
-| `tc_reader.kicad_pro`           | KiCad 10 project                      |
-| `lib/`                          | Socket symbol, footprint and 3D model |
-| `parts/tc_reader_parts.csv`     | Parts list with DigiKey numbers       |
-| `gerbers/tc_reader_oshpark.zip` | Upload for OSH Park                   |
-| `renders/`                      | Board images and the schematic PDF    |
+| Path                                 | Contents                              |
+|--------------------------------------|---------------------------------------|
+| `tc_reader.kicad_pro`                | KiCad 10 project                      |
+| `lib/`                               | Socket symbol, footprint and 3D model |
+| `parts/tc_reader_parts.csv`          | Parts list with DigiKey numbers       |
+| `gerbers/tc_reader_rev1_oshpark.zip` | Upload for OSH Park, revision 1       |
+| `renders/`                           | Board images and the schematic PDF    |
 
 The PCC-SMP-K-5 is a pack of five sockets. One pack covers this board.
 

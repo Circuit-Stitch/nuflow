@@ -13,6 +13,7 @@ All dimensions are in millimeters. The board origin is the top left corner.
 
 import json
 import math
+import re
 import subprocess
 import sys
 import uuid
@@ -594,7 +595,16 @@ def cli(*args, check=True):
     return r
 
 
+def revision(pcb):
+    """Return the revision from the title block of a board file."""
+    match = re.search(r'\(title_block\b.*?\(rev "([^"]+)"\)', pcb.read_text(), re.S)
+    if not match:
+        raise SystemExit(f"{pcb} has no revision in its title block.")
+    return match[1]
+
+
 def check_and_export(proj, layers):
+    """Check the saved board and export it. The zip name includes the board revision."""
     d = PCB_DIR / proj
     sch, pcb = d / f"{proj}.kicad_sch", d / f"{proj}.kicad_pcb"
     renders, gerbers, reports = d / "renders", d / "gerbers", d / "reports"
@@ -613,16 +623,15 @@ def check_and_export(proj, layers):
     cli("sch", "export", "pdf", "-o", renders / f"{proj}_schematic.pdf", sch)
     names = ["F.Cu"] + [f"In{i}.Cu" for i in range(1, layers - 1)] + [
         "B.Cu", "F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "Edge.Cuts"]
-    for old in [*gerbers.glob("*.g*"), *gerbers.glob("*.drl"), *gerbers.glob("*.zip")]:
+    for old in [*gerbers.glob("*.g*"), *gerbers.glob("*.drl")]:
         old.unlink()
     cli("pcb", "export", "gerbers", "--layers", ",".join(names), "-o", f"{gerbers}/", pcb)
     cli("pcb", "export", "drill", "--excellon-separate-th", "-o", f"{gerbers}/", pcb)
     files = sorted([*gerbers.glob("*.g*"), *gerbers.glob("*.drl")])
-    with zipfile.ZipFile(gerbers / f"{proj}_oshpark.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(gerbers / f"{proj}_rev{revision(pcb)}_oshpark.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name)
             f.unlink()
-    (d / f"{proj}.kicad_prl").unlink(missing_ok=True)
 
 
 def main():

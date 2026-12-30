@@ -6,7 +6,12 @@ together to make one 1.6 mm reference.
 
 Run this script with the Python that ships inside KiCad 10. It has no GUI.
 It overwrites pcb/ref_zones and three footprints in pcb/lib/nuflow.pretty.
-The board has manual edits, so the script runs only with --discard-manual-edits.
+The board has manual edits, so the script needs one of these options:
+
+    --export-only            check and export the saved board, and change no design file
+    --discard-manual-edits   replace the board, then check and export it
+
+The zip name includes the revision from the board's title block.
 Shared geometry helpers and the stackup come from ref_boards_build.py.
 All dimensions are in millimeters. The board origin is the top left corner.
 """
@@ -21,6 +26,7 @@ import ref_boards_build as rb
 
 PROJ = "ref_zones"
 LAYERS = 2
+REV = "1"
 STACKED = 2
 # OSH Park 2 oz, 0.8 mm service. The dielectric loss is a typical value.
 rb.BOARDS[LAYERS] = dict(copper=[0.0711] * 2, price=5, rule=0.1524, ring=0.127, drill=0.254,
@@ -135,7 +141,7 @@ def write_schematic():
     (rb.PCB_DIR / PROJ / f"{PROJ}.kicad_sch").write_text(
         '(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")\n'
         f'(uuid "{root}") (paper "A4")\n(title_block (title "Nuflow three-section'
-        ' reference board") (rev "A") (comment 1 "Holds three type K beads inside the'
+        ' reference board") (rev "' + REV + '") (comment 1 "Holds three type K beads inside the'
         f' reflow oven"))\n(lib_symbols {rb.symbol_defs("nuflow_ref:")})\n{body}'
         '(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n')
 
@@ -197,7 +203,7 @@ def write_board():
     board.SetCopperLayerCount(LAYERS)
     board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(rb.thickness(LAYERS)))
     board.GetTitleBlock().SetTitle("Nuflow three-section reference board")
-    board.GetTitleBlock().SetRevision("A")
+    board.GetTitleBlock().SetRevision(REV)
     cu = rb.copper_layers(board, LAYERS)
     nets = {}
     for s in SECTIONS:
@@ -302,8 +308,11 @@ def report():
 
 
 def main():
+    if "--export-only" in sys.argv:
+        rb.check_and_export(PROJ, LAYERS)
+        return
     if "--discard-manual-edits" not in sys.argv:
-        raise SystemExit("ref_zones has manual edits. Pass --discard-manual-edits to replace them.")
+        raise SystemExit("ref_zones has manual edits. Use --export-only to export them, or --discard-manual-edits to replace them.")
     write_footprints()
     rb.write_project(PROJ, LAYERS)
     write_schematic()

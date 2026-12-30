@@ -47,10 +47,16 @@ Do not put solder between the boards. It melts in every run. It absorbs heat nea
 
 An order has three copies. Two make one reference and one is a spare.
 
-## Rebuild
+## Export
+
+After a change in KiCad, save the board and run this command from the repository folder:
 
 ```sh
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 pcb/tools/ref_zones_build.py
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 pcb/tools/ref_zones_build.py --export-only
 ```
 
-The labels and logos were edited by hand in KiCad. The script does not contain those edits, so it stops unless you add `--discard-manual-edits`. The zip file for OSH Park is in `ref_zones/gerbers`. Select the 2 oz, 0.8 mm service when you order.
+The script checks the saved board, then writes the renders, the reports and `ref_zones/gerbers/ref_zones_rev1_oshpark.zip`. It does not change the design files. The revision in the zip name comes from the title block. For a new revision, change the title block in the board and the schematic, and the printed label. Zip files of other revisions are kept.
+
+Select the 2 oz, 0.8 mm service when you order.
+
+The labels and logos were edited by hand in KiCad. The option `--discard-manual-edits` replaces the design without those edits.
