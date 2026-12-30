@@ -1,23 +1,23 @@
 ** Drc report for ref_zones.kicad_pcb **
-** Created on 2026-12-30T10:34:08 **
+** Created on 2026-12-30T10:47:14 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 5 DRC violations **
 [text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1000 mm)
     Rule: board setup constraints silk text thickness; warning
-    @(145.2000 mm, 96.7800 mm): PCB text '© Copyright 2027 Circuit Stitch Inc.' on B.Silkscreen
+    @(143.7907 mm, 91.6500 mm): PCB text '© Copyright 2027 Circuit Stitch Inc.' on B.Silkscreen
 [text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1000 mm)
     Rule: board setup constraints silk text thickness; warning
     @(136.7500 mm, 82.8171 mm): PCB text 'Rev 1' on B.Silkscreen
 [text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1000 mm)
     Rule: board setup constraints silk text thickness; warning
-    @(143.5230 mm, 86.9700 mm): PCB text 'ONE BOARD, DO NOT SPLIT' on B.Silkscreen
+    @(143.7907 mm, 86.7269 mm): PCB text 'ONE BOARD, DO NOT SPLIT' on B.Silkscreen
 [text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1000 mm)
     Rule: board setup constraints silk text thickness; warning
-    @(143.5230 mm, 88.5150 mm): PCB text 'USE TWO, SAME SIDE UP' on B.Silkscreen
+    @(143.7907 mm, 88.2157 mm): PCB text 'USE TWO, SAME SIDE UP' on B.Silkscreen
 [text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1000 mm)
     Rule: board setup constraints silk text thickness; warning
-    @(143.5230 mm, 90.0600 mm): PCB text '2 Layer, 2oz Cu' on B.Silkscreen
+    @(143.7907 mm, 89.7046 mm): PCB text '2 Layer, 2oz Cu' on B.Silkscreen
 
 ** Found 0 unconnected pads **
 
