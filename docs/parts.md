@@ -22,7 +22,7 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 | Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND | $15.17 each |
 | Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                        | $10         |
 | Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                 | $48.91      |
-| USB isolator                           | 1   | Full speed, 12 Mbit/s, ADuM3160 or ADuM4160 type. Needed for logging while the oven is on mains                                                                             | Not priced  |
+| USB isolator                           | 1   | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side                                         | $35         |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
