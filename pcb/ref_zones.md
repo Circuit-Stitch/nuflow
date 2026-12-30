@@ -32,7 +32,7 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 | Bead clamp    | One 2.4 mm plated hole in each zone, for an M2 screw           |
 
 - The slots are in the drill file. The board outline is one closed shape.
-- Zone 1 has a 3 mm copper ring around the clamp hole on the bottom. The hole plating needs it.
+- Zones 1 and 2 have a 3 mm copper ring around the clamp hole on the bottom. The hole plating needs it.
 - The three zones are not connected to each other. Keep the clamps away from each other and from the chassis.
 
 ## Assembly
