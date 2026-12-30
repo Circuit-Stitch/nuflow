@@ -1,0 +1,113 @@
+# Wiring and safety
+
+This design is not reviewed or tested. Have a qualified person check the mains wiring before first power.
+
+## Heater power
+
+```mermaid
+flowchart LR
+    L[Line in] --> SW[Main switch] --> F[Main fuse]
+    F --> K[Contactor]
+    K --> HL[High-limit thermostat<br/>manual reset]
+    HL --> SSR[SSR on heatsink]
+    SSR --> H[Heater]
+    H --> N[Neutral]
+    F --> FF[Fan fuse] --> FAN[Convection fan] --> N
+    F --> CF[Control fuse] --> PCB[Control board supply] --> N
+```
+
+All heater current passes through the contactor, the thermostat and the SSR. Any one of them can stop the heat.
+
+The fan does not pass through the contactor. It keeps running after a trip and stops with the main switch.
+
+## Contactor coil
+
+```mermaid
+flowchart LR
+    CF[Control fuse] --> ES[Emergency stop] --> DS[Door switch] --> ET[Electronics thermostat 70 °C] --> SR[Safety relay contact] --> COIL[Contactor coil] --> N[Neutral]
+```
+
+The safety relay closes only while the watchdog circuit receives pulses from the firmware. A stopped or steady signal opens the relay.
+
+The control task makes each pulse in software. A hardware timer must not make the pulses, because a timer keeps running after a firmware crash.
+
+## Protection
+
+| Failure                          | What stops the heat                     | Needs firmware |
+|----------------------------------|-----------------------------------------|----------------|
+| SSR fails on                     | High-limit thermostat                   | No             |
+| SSR fails on, air above 270 °C   | Contactor, opened by an air limit fault | Yes            |
+| Firmware crashes                 | Watchdog circuit, contactor             | No             |
+| Contactor welds shut             | High-limit thermostat, SSR              | No             |
+| Door opens                       | Door switch, contactor                  | No             |
+| Electronics overheat             | Electronics thermostat, contactor       | No             |
+| Thermocouple breaks or falls off | Firmware fault, contactor               | Yes            |
+| Short circuit                    | Main fuse                               | No             |
+
+The high-limit thermostat prevents a fire. It trips too high to protect components. The firmware limits protect the components.
+
+## Control board connections
+
+These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bit/gaggiuino/blob/release/stm32-blackpill/src/pindef.h) and photos of the board. **Every pin is provisional.** Confirm each one with a multimeter, with the board unplugged.
+
+| Pin        | Gaggiuino use       | Nuflow use                         |
+|------------|---------------------|------------------------------------|
+| PA5        | Thermocouple clock  | Clock, both thermocouple readers   |
+| PB4        | Thermocouple data   | Data, both thermocouple readers    |
+| PA6        | Thermocouple select | Select, reference PCB thermocouple |
+| PA8        | None listed         | Select, air thermocouple           |
+| PA15       | Boiler relay        | Heater SSR                         |
+| PB12       | Steam valve relay   | Watchdog pulse                     |
+| PB13       | Steam boiler relay  | Spare, for a second heater SSR     |
+| PC14       | Brew switch         | Door state, low-voltage pole       |
+| PC15       | Steam switch        | Contactor state, auxiliary contact |
+| PB10       | None listed         | Display SPI2 clock                 |
+| PB15       | Water sensor        | Display SPI2 data                  |
+| PA4        | None listed         | Display select                     |
+| PB14       | None listed         | Display data/command               |
+| PB1        | None listed         | Display reset                      |
+| PB6, PB7   | I2C to the ADC      | I2C to the touch controller        |
+| PB5        | None listed         | Touch interrupt                    |
+| PB3        | None listed         | Touch reset                        |
+| PA0        | Zero-cross input    | Unused                             |
+| PA1, PC13  | Pump dimmer, valve  | Unused. Hold in the off state      |
+| PA11, PA12 | USB                 | USB                                |
+| PA13, PA14 | Programming (SWD)   | Programming (SWD)                  |
+
+- `PB12` and `PB13` probably drive the `R1` and `R2` connector.
+- `PA15` probably drives the 2-pin connector beside `J8`. Find it before connecting the SSR.
+- `PA15` has a pull-up while the chip resets, so the SSR may turn on briefly. The contactor is open at that time. Measure this, and add a pull-down if it happens.
+- The display backlight connects to 3.3 V if the module allows it.
+- Leave the `P` and `3` mains terminals empty. They are not rated for the heater.
+
+## Construction rules
+
+- Ground the oven shell, the baffle, the enclosure and the SSR heatsink.
+- Plug the oven into a GFCI-protected outlet.
+- Keep mains and low-voltage wires apart.
+- Use crimped terminals for mains. Do not rely on solder joints.
+- Use strain relief on the power cord.
+- Put the thermostat bulb in the air stream near the elements. It must not touch them.
+- Keep display wires under 200 mm and away from the chamber wall.
+- Vent fumes outdoors or through a filter.
+- Never leave the oven running unattended.
+
+## Checks before connecting the heater
+
+Use USB power for firmware work. **Never connect USB and mains together** unless the USB port is isolated.
+
+Use a 60-100 W incandescent lamp in place of the heater. Every check must pass.
+
+| Check                                              | Pass                                               |
+|----------------------------------------------------|----------------------------------------------------|
+| Ground resistance from the plug to each metal part | Under 0.1 Ω                                        |
+| Press the emergency stop                           | Lamp goes off and stays off                        |
+| Open the door                                      | Lamp goes off. Closing it does not restart the run |
+| Halt the firmware with a debugger                  | Contactor opens within 1 second                    |
+| Hold the watchdog pin high, then low               | Contactor stays open                               |
+| Reset the BlackPill                                | Contactor opens                                    |
+| Unplug each thermocouple in turn                   | Contactor opens and the fault shows                |
+| Bypass the SSR                                     | Lamp turns on only with the contactor closed       |
+| Open the high-limit thermostat circuit             | Lamp goes off                                      |
+
+After the heater is connected, bypass the SSR once and confirm that the high-limit thermostat trips near its rated temperature. Use an empty oven, stay beside it, and cut power by hand if the air reaches 320 °C.
