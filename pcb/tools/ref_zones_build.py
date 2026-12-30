@@ -6,12 +6,14 @@ together to make one 1.6 mm reference.
 
 Run this script with the Python that ships inside KiCad 10. It has no GUI.
 It overwrites pcb/ref_zones and three footprints in pcb/lib/nuflow.pretty.
+The board has manual edits, so the script runs only with --discard-manual-edits.
 Shared geometry helpers and the stackup come from ref_boards_build.py.
 All dimensions are in millimeters. The board origin is the top left corner.
 """
 
 import json
 import math
+import sys
 
 import pcbnew
 
@@ -300,6 +302,8 @@ def report():
 
 
 def main():
+    if "--discard-manual-edits" not in sys.argv:
+        raise SystemExit("ref_zones has manual edits. Pass --discard-manual-edits to replace them.")
     write_footprints()
     rb.write_project(PROJ, LAYERS)
     write_schematic()
