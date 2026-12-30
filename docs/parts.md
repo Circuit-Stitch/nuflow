@@ -10,6 +10,7 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 | STM32F411CEU6 BlackPill               | 2 ordered | Check the chip marking and pin labels                                             |
 | 2.8" 240 x 320 SPI capacitive display | 1 ordered | Driver is ST7796S, ILI9341 or ST7789. Not confirmed                               |
 | Avantco CO-14 convection oven         | 1 ordered | 120 V, 1440 W, 12 A. Ordered 2026-12-30 for $294.96 with tax                      |
+| Kapton tape                           | On hand   | Holds the beads during profiling                                                  |
 
 ## Buy now
 
@@ -21,7 +22,6 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 | Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the board and one for the air. DigiKey 5425-XE-3586-001-ND | $15.17 each |
 | Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                      | $48.91      |
 | USB isolator                           | 1   | Full speed, 12 Mbit/s, ADuM3160 or ADuM4160 type. Needed for logging while the oven is on mains                                                                                  | Not priced  |
-| Kapton tape                            | 1   | Holds the beads during profiling                                                                                                                                                 | Not priced  |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
