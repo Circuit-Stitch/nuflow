@@ -9,6 +9,7 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 | Gaggiuino control board               | About 10  | Has a 5 V, 2 A Mean Well IRM-10-5 supply and a MAX31855K thermocouple reader (U2) |
 | STM32F411CEU6 BlackPill               | 2 ordered | Check the chip marking and pin labels                                             |
 | 2.8" 240 x 320 SPI capacitive display | 1 ordered | Driver is ST7796S, ILI9341 or ST7789. Not confirmed                               |
+| Avantco CO-14 convection oven         | 1 ordered | 120 V, 1440 W, 12 A. Ordered 2026-12-30 for $294.96 with tax                      |
 
 ## Buy now
 
@@ -43,47 +44,51 @@ The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heats
 | Reference board mounting hardware | Wait until the reference board is used                               |
 | More display modules              | Do not buy                                                           |
 
-## Buy after the oven is chosen
+## Buy after the oven is inspected
 
-| Part                   | Qty | Specification                                                                                     |
-|------------------------|-----|---------------------------------------------------------------------------------------------------|
-| Contactor              | 1   | 30 A contacts, 120 VAC coil, with an auxiliary contact                                            |
-| High-limit thermostat  | 1   | Manual reset, normally closed, 288-300 °C (550-572 °F), rated above the heater current at 120 VAC |
-| Emergency stop         | 1   | Latching, normally closed contact, 120 VAC                                                        |
-| Door switch            | 1   | Two poles: one 120 VAC, one low voltage. Closed when the door is shut                             |
-| Electronics thermostat | 1   | Normally closed, opens at 70 °C, 120 VAC                                                          |
-| Safety relay           | 1   | 5 V coil, contact rated for the contactor coil                                                    |
-| Main fuse or breaker   | 1   | 15 A for heaters up to 1500 W. 20 A, with 20 A cord and circuit, for 1500-1800 W                  |
-| Control fuse           | 1   | 1 A, for the control board and contactor coil                                                     |
-| Fan fuse               | 1   | Sized from the fan's label                                                                        |
-| Wire                   | -   | 12 AWG for heater current. 250 °C or higher near the chamber                                      |
-| Insulation             | -   | Ceramic fiber or aerogel blanket, sealed behind foil or sheet metal                               |
-| Baffle                 | 1   | Stainless or aluminized steel. No galvanized steel                                                |
-| Board rails            | 2   | Stainless, adjustable width                                                                       |
-| Electronics enclosure  | 1   | Grounded metal, vented, separated from the chamber by an air gap                                  |
+The oven draws 12 A. Confirm that on its rating label before buying these parts.
 
-## Oven requirements
+| Part                   | Qty | Specification                                                                                                                      |
+|------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------|
+| Contactor              | 1   | 30 A contacts, 120 VAC coil, with an auxiliary contact. Candidate: ABB DP30C2P-1. Confirm its auxiliary contacts in the data sheet |
+| High-limit thermostat  | 1   | Manual reset, normally closed, 288-300 °C (550-572 °F), rated for at least 15 A at 120 VAC. No part found yet                      |
+| Emergency stop         | 1   | Latching, normally closed contact, 120 VAC                                                                                         |
+| Door switch            | 1   | Two poles: one 120 VAC, one low voltage. Closed when the door is shut                                                              |
+| Electronics thermostat | 1   | Normally closed, opens at 70 °C, 120 VAC. Candidate: Honeywell 2455RM-90820468, manual reset                                       |
+| Safety relay           | 1   | 5 V coil, contact rated for the contactor coil                                                                                     |
+| Main fuse or breaker   | 1   | 15 A                                                                                                                               |
+| Control fuse           | 1   | 1 A, for the control board and contactor coil                                                                                      |
+| Fan fuse               | 1   | Sized from the fan's label                                                                                                         |
+| Wire                   | -   | 12 AWG for heater current. 250 °C or higher near the chamber                                                                       |
+| Insulation             | -   | Ceramic fiber or aerogel blanket, sealed behind foil or sheet metal                                                                |
+| Baffle                 | 1   | Stainless or aluminized steel. No galvanized steel                                                                                 |
+| Board rails            | 2   | Stainless, adjustable width                                                                                                        |
+| Electronics enclosure  | 1   | Grounded metal, vented, separated from the chamber by an air gap                                                                   |
+
+## Oven
+
+The oven is an Avantco CO-14. Its interior is 356 x 292 x 216 mm (W x D x H), from the manual. The fan is at the rear. The element layout, the wiring and the heating rate are not known yet.
 
 | Item          | Value                                                                   |
 |---------------|-------------------------------------------------------------------------|
 | Interior      | At least 300 x 250 x 150 mm (W x D x H). `large_board` is 170 x 100 mm |
-| Power         | 1500-1800 W at 120 V                                                    |
+| Power         | 1400-1800 W at 120 V                                                    |
 | Fan           | Built-in convection fan                                                 |
 | Controls      | Mechanical knobs. These are easier to bypass than a digital board       |
 | Interior face | Bare or aluminized metal. No nonstick coating                           |
 
 ### Heating test
 
-Do this test before changing the oven. The oven must stay returnable.
+Inspect the wiring with the oven unplugged, then do this test before changing the oven. The seller may refuse a used oven, so do not count on a return.
 
 1. Connect the Adafruit 269 to a BlackPill on USB power.
 2. Tape a thermocouple to a scrap PCB with Kapton tape.
 3. Put the PCB in the middle of the oven.
-4. Set maximum heat with the fan on.
-5. Log the board temperature every 5 seconds until it reaches 240 °C.
+4. Put the oven on a circuit with no other load. Set maximum heat with the fan on.
+5. Log the board temperature every 5 seconds until it reaches 240 °C or the oven's thermostat turns the heat off.
 6. Stop at 250 °C, or after 10 minutes.
 
-The target is 1 °C/s or faster between 150 and 240 °C. An unmodified oven that reaches 0.7 °C/s is still a candidate, because insulation will help.
+The target is 1 °C/s or faster from 150 °C to the highest temperature reached. A rate of 0.7 °C/s is workable, because insulation will help. Below that, add insulation or another heater.
 
 ## Parts to avoid
 
