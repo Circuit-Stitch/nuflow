@@ -2,12 +2,13 @@
 
 All boards are designed and pass the KiCad electrical and design rule checks. None is ordered, built or tested.
 
-| Project                          | Layers | Size       | Job                                     | OSH Park, three copies |
-|----------------------------------|--------|------------|-----------------------------------------|------------------------|
-| [ref_2l](ref_boards.md)          | 2      | 30 x 30 mm | Reference board inside the oven         | $6.98                  |
-| [ref_4l](ref_boards.md)          | 4      | 30 x 30 mm | Reference board inside the oven         | $13.95                 |
-| [ref_6l](ref_boards.md)          | 6      | 30 x 30 mm | Reference board inside the oven         | $20.93                 |
-| [tc_reader](tc_reader/README.md) | 2      | 51 x 74 mm | Reads the three reference thermocouples | $29.25                 |
+| Project                          | Layers | Size       | Job                                                            | OSH Park, three copies |
+|----------------------------------|--------|------------|----------------------------------------------------------------|------------------------|
+| [ref_2l](ref_boards.md)          | 2      | 30 x 30 mm | Reference board inside the oven                                | $6.98                  |
+| [ref_4l](ref_boards.md)          | 4      | 30 x 30 mm | Reference board inside the oven                                | $13.95                 |
+| [ref_6l](ref_boards.md)          | 6      | 30 x 30 mm | Reference board inside the oven                                | $20.93                 |
+| [ref_zones](ref_zones.md)        | 4      | 46 x 53 mm | Three reference zones on one board, instead of the three above | $37.79                 |
+| [tc_reader](tc_reader/README.md) | 2      | 51 x 74 mm | Reads the three reference thermocouples                        | $29.25                 |
 
 Prices are calculated from the listed rates of $5, $10 and $15 per square inch. Each project has a zip file for OSH Park in its `gerbers` folder.
 
