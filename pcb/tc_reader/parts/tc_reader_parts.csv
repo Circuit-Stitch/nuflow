@@ -1,11 +1,11 @@
 Quantity,Manufacturer Part Number,Manufacturer,Digi-Key Part Number,Description,Customer Reference
-1,PCC-SMP-K-5,Omega,5880-PCC-SMP-K-5-ND,"Miniature type K thermocouple socket, board mount, horizontal. Pack of 5",J201 J401 J601
-3,MAX31855KASA+,Analog Devices Inc./Maxim Integrated,MAX31855KASA+-ND,"Type K thermocouple to digital converter, SOIC-8",U201 U401 U601
-6,BLM21AG471SN1D,Murata Electronics,490-1039-1-ND,"Ferrite bead 470 ohm at 100 MHz, 0805",FB201 FB202 FB401 FB402 FB601 FB602
-3,CL21B103KBANNNC,Samsung Electro-Mechanics,1276-1015-1-ND,10 nF 50 V X7R 0805,C201 C401 C601
-3,CL21B104KBCNNNC,Samsung Electro-Mechanics,1276-1003-1-ND,100 nF 50 V X7R 0805,C202 C402 C602
+1,PCC-SMP-K-5,Omega,5880-PCC-SMP-K-5-ND,"Miniature type K thermocouple socket, board mount, horizontal. Pack of 5",J101 J201 J301
+3,MAX31855KASA+,Analog Devices Inc./Maxim Integrated,MAX31855KASA+-ND,"Type K thermocouple to digital converter, SOIC-8",U101 U201 U301
+6,BLM21AG471SN1D,Murata Electronics,490-1039-1-ND,"Ferrite bead 470 ohm at 100 MHz, 0805",FB101 FB102 FB201 FB202 FB301 FB302
+3,CL21B103KBANNNC,Samsung Electro-Mechanics,1276-1015-1-ND,10 nF 50 V X7R 0805,C101 C201 C301
+3,CL21B104KBCNNNC,Samsung Electro-Mechanics,1276-1003-1-ND,100 nF 50 V X7R 0805,C102 C202 C302
 1,CC0805KRX5R7BB106,YAGEO,311-3502-1-ND,10 uF 16 V X5R 0805,C1
-3,RC0805FR-0710KL,YAGEO,311-10.0KCRCT-ND,10k 1% 0805,R201 R401 R601
+3,RC0805FR-0710KL,YAGEO,311-10.0KCRCT-ND,10k 1% 0805,R101 R201 R301
 1,B7B-PH-K-S,JST Sales America Inc.,455-1709-ND,"JST PH header, 7 pins, 2.0 mm, vertical",J1
 1,PHR-7,JST Sales America Inc.,455-1161-ND,"JST PH housing, 7 pins, for the J1 cable",J1 cable
 7,SPH-002T-P0.5S,JST Sales America Inc.,455-1127-1-ND,"JST PH crimp contact, 24-30 AWG, for the J1 cable",J1 cable

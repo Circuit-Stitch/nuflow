@@ -55,9 +55,9 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 | PA5        | Thermocouple clock  | Clock, all thermocouple chips      |
 | PB4        | Thermocouple data   | Data, all thermocouple chips       |
 | PA6        | Thermocouple select | Select, air thermocouple (U2)      |
-| PA8        | None listed         | Select, reader `CS_2L`             |
-| PA9        | ESP serial transmit | Select, reader `CS_4L`             |
-| PA10       | ESP serial receive  | Select, reader `CS_6L`             |
+| PA8        | None listed         | Select, reader `CS_1` (Light)      |
+| PA9        | ESP serial transmit | Select, reader `CS_2` (Medium)     |
+| PA10       | ESP serial receive  | Select, reader `CS_3` (Heavy)      |
 | PA15       | Boiler relay        | Heater SSR                         |
 | PB12       | Steam valve relay   | Watchdog pulse                     |
 | PB13       | Steam boiler relay  | Spare, for a second heater SSR     |

@@ -1,6 +1,6 @@
 # Thermocouple reader
 
-This board reads the three reference-board thermocouples and sends the temperatures to the controller over SPI. It mounts outside the hot zone, near the cable exit.
+This board reads the thermocouples on the three reference zones and sends the temperatures to the controller over SPI. It mounts outside the hot zone, near the cable exit.
 
 **Status:** laid out, not built or tested.
 
@@ -8,11 +8,11 @@ This board reads the three reference-board thermocouples and sends the temperatu
 
 ## Channels
 
-| Channel | Reference board | Socket | Chip | Chip select |
-|---------|-----------------|--------|------|-------------|
-| 2L      | 2 layers        | J201   | U201 | CS_2L       |
-| 4L      | 4 layers        | J401   | U401 | CS_4L       |
-| 6L      | 6 layers        | J601   | U601 | CS_6L       |
+| Channel | Reference zone | Socket | Chip | Chip select |
+|---------|----------------|--------|------|-------------|
+| 1       | LIGHT          | J101   | U101 | CS_1        |
+| 2       | MEDIUM         | J201   | U201 | CS_2        |
+| 3       | HEAVY          | J301   | U301 | CS_3        |
 
 Each channel has the same parts:
 
@@ -25,30 +25,30 @@ Each channel has the same parts:
 
 ## Key dimensions
 
-| Item                    | Value                                      |
-|-------------------------|--------------------------------------------|
-| Board                   | 51 x 74 mm, 2 layers, 1.6 mm, ENIG         |
-| Mounting holes          | Four M3, unplated, 43.5 x 66.5 mm apart    |
-| Hole to board edge      | 3.75 mm from hole center                   |
-| Copper around each hole | None within 3.6 mm of the hole center      |
-| Socket pitch            | 20 mm. An Omega SMPW plug is 16.8 mm wide  |
-| Socket front            | 0.5 mm past the left board edge            |
-| Height above the board  | About 6.7 mm at the sockets, without plugs |
+| Item                    | Value                                             |
+|-------------------------|---------------------------------------------------|
+| Board                   | 51 x 74 mm, 2 layers, 1.6 mm, ENIG                |
+| Mounting holes          | Four M3, unplated, 43.5 x 66.5 mm apart           |
+| Hole to board edge      | 3.75 mm from hole center                          |
+| Copper around each hole | None within 3.6 mm of the hole center             |
+| Socket pitch            | 20 mm. An Omega SMPW plug is 16.8 mm wide         |
+| Socket front            | 0.5 mm past the left board edge                   |
+| Height above the board  | About 6.7 mm at the sockets, without plugs        |
 | Room for mated plugs    | About 21 mm from the socket front, plus wire bend |
 
 ## Cable, J1
 
 J1 is a JST PH header with 7 pins. The mating housing is PHR-7.
 
-| Pin | Name  | Direction           |
-|-----|-------|---------------------|
-| 1   | 3V3   | Supply, 3.3 V only  |
-| 2   | GND   | Supply              |
-| 3   | SCK   | From the controller |
-| 4   | DO    | To the controller   |
-| 5   | CS_2L | From the controller |
-| 6   | CS_4L | From the controller |
-| 7   | CS_6L | From the controller |
+| Pin | Name | Direction           |
+|-----|------|---------------------|
+| 1   | 3V3  | Supply, 3.3 V only  |
+| 2   | GND  | Supply              |
+| 3   | SCK  | From the controller |
+| 4   | DO   | To the controller   |
+| 5   | CS_1 | From the controller |
+| 6   | CS_2 | From the controller |
+| 7   | CS_3 | From the controller |
 
 - The MAX31855 absolute maximum supply is 4.0 V. A 5 V supply destroys the chips.
 - Logic inputs must stay below the supply voltage plus 0.3 V.
@@ -63,7 +63,7 @@ J1 is a JST PH header with 7 pins. The mating housing is PHR-7.
 
 ## Assembly
 
-1. Solder U201, U401 and U601. Pin 1 is at the triangle, nearest the minus socket pin.
+1. Solder U101, U201 and U301. Pin 1 is at the triangle, nearest the minus socket pin.
 2. Solder the 0805 parts.
 3. Clip a bracket over each socket. Press the socket flat on the board, with the opening past the edge.
 4. Solder the two signal pins, then the two bracket legs. Thermocouple alloy is hard to wet, so use extra flux.
@@ -76,13 +76,13 @@ If the reading falls when the bead warms up, the polarity is reversed.
 
 ## Files
 
-| Path                              | Contents                                       |
-|-----------------------------------|------------------------------------------------|
-| `tc_reader.kicad_pro`             | KiCad 10 project                               |
-| `lib/`                            | Socket symbol, footprint and 3D model          |
-| `parts/tc_reader_parts.csv`       | Parts list with DigiKey numbers                |
-| `gerbers/tc_reader_oshpark.zip`   | Upload for OSH Park                            |
-| `renders/`                        | Board images and the schematic PDF             |
+| Path                            | Contents                              |
+|---------------------------------|---------------------------------------|
+| `tc_reader.kicad_pro`           | KiCad 10 project                      |
+| `lib/`                          | Socket symbol, footprint and 3D model |
+| `parts/tc_reader_parts.csv`     | Parts list with DigiKey numbers       |
+| `gerbers/tc_reader_oshpark.zip` | Upload for OSH Park                   |
+| `renders/`                      | Board images and the schematic PDF    |
 
 The PCC-SMP-K-5 is a pack of five sockets. One pack covers this board.
 
@@ -90,12 +90,12 @@ The PCC-SMP-K-5 is a pack of five sockets. One pack covers this board.
 
 The hole pattern comes from the Omega PCC-SMP drawing. The published SparkFun MAX31855K breakout uses the same pattern and polarity.
 
-| Feature                     | Omega drawing | SparkFun  | This board |
-|-----------------------------|---------------|-----------|------------|
-| Signal pin spacing          | 13.7 mm       | 13.716 mm | 13.7 mm    |
-| Bracket hole spacing        | 15.7 mm       | 15.748 mm | 15.7 mm    |
-| Signal row to bracket row   | 13.5 mm       | 13.462 mm | 13.5 mm    |
-| Hole diameter               | 1.77 mm       | 1.778 mm  | 1.78 mm    |
+| Feature                   | Omega drawing | SparkFun  | This board |
+|---------------------------|---------------|-----------|------------|
+| Signal pin spacing        | 13.7 mm       | 13.716 mm | 13.7 mm    |
+| Bracket hole spacing      | 15.7 mm       | 15.748 mm | 15.7 mm    |
+| Signal row to bracket row | 13.5 mm       | 13.462 mm | 13.5 mm    |
+| Hole diameter             | 1.77 mm       | 1.778 mm  | 1.78 mm    |
 
 The 3D model is a simple block model. It has the drawing's outer dimensions.
 

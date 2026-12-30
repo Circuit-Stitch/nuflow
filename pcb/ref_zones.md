@@ -1,6 +1,6 @@
 # Three-zone reference board
 
-This board holds three type K beads. Each bead sits on a zone with a different amount of copper. Two copies are bolted together to make one reference. It is an alternative to the three separate boards in [ref_boards.md](ref_boards.md).
+This board holds three type K beads. Each bead sits on a zone with a different amount of copper. Two copies are bolted together to make one reference.
 
 **Status:** designed and rule-checked. Not ordered, built or tested.
 
@@ -24,7 +24,7 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 |---------------|----------------------------------------------------------------|
 | Outline       | 46 x 53 mm, 3.78 square inches                                 |
 | Board type    | OSH Park 2-layer service with 2 oz copper and 0.8 mm thickness |
-| Price         | $18.89 for three copies, from the listed OSH Park rate         |
+| Price         | $18.85 for three copies, quoted by OSH Park              |
 | Stack         | Two boards, about 1.8 mm with copper and solder mask           |
 | Zone copper   | 22 x 15 mm                                                     |
 | Thermal slots | Two unplated drill slots, 22 x 2.5 mm, between the zones       |
@@ -33,6 +33,7 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 
 - The slots are in the drill file. The board outline is one closed shape.
 - Zones 1 and 2 have a 3 mm copper ring around the clamp hole on the bottom. The hole plating needs it.
+- Zone numbers match the channel numbers on the [thermocouple reader](tc_reader/README.md).
 - The three zones are not connected to each other. Keep the clamps away from each other and from the chassis.
 
 ## Assembly

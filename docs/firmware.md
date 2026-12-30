@@ -56,7 +56,7 @@ The contactor is closed only in Preheat, Soak and Reflow. A reset always returns
 
 ## Control
 
-- The estimated board temperature is the chosen reference board's temperature plus the saved offset.
+- The estimated board temperature is the chosen reference zone's temperature plus the saved offset.
 - A PID loop follows the profile with the estimated board temperature.
 - Feedforward adds the power needed for the planned ramp.
 - Heater power falls to zero as the air nears its limit.
@@ -64,20 +64,20 @@ The contactor is closed only in Preheat, Soak and Reflow. A reset always returns
 
 ## Board offsets
 
-Each board design stores its reference board and two offsets: one for soak and one for peak. The firmware interpolates between them by temperature. Below soak it uses the soak offset. Above peak it uses the peak offset.
+Each board design stores its reference zone and two offsets: one for soak and one for peak. The firmware interpolates between them by temperature. Below soak it uses the soak offset. Above peak it uses the peak offset.
 
-An offset is the real board temperature minus the reference board temperature. A heavy board usually has a negative offset. A thin board can have a positive one.
+An offset is the real board temperature minus the reference zone temperature. A heavy board usually has a negative offset. A thin board can have a positive one.
 
-The firmware rejects offsets beyond ±20 °C. A larger difference needs a slower profile or a reference board that matches better.
+The firmware rejects offsets beyond ±20 °C. A larger difference needs a slower profile or a reference zone that matches better.
 
-The chosen reference board must also stay below its 250 °C limit. With SAC305 at a 240 °C peak, the peak offset must be above -10 °C.
+The chosen reference zone must also stay below its 250 °C limit. With SAC305 at a 240 °C peak, the peak offset must be above -10 °C.
 
 ### Calibrate a board design
 
 1. Use a bare or reject copy of the board.
 2. Tape the calibration thermocouple to an empty, solder-masked area near the middle with Kapton tape.
 3. Put the board in its normal place and connect the thermocouple to a multimeter.
-4. Select the solder profile and a reference board, with both offsets at zero. If unsure, choose the board that heats fastest.
+4. Select the solder profile and a reference zone, with both offsets at zero. If unsure, choose Light, which should heat fastest.
 5. Run it and note both temperatures at the end of soak and at peak. Press Stop if the real board reaches 250 °C.
 6. Save the two offsets.
 7. Run it again. The estimate must be within 5 °C of the real board at both points.
@@ -101,11 +101,11 @@ Every fault turns the SSR off, stops the watchdog pulse and stays latched.
 | Contactor mismatch | State differs from the command for 500 ms                                 |
 | Door open          | Immediately                                                               |
 
-The other two reference boards are shown on the screen and logged. A sensor error on any thermocouple is a fault.
+The other two reference zones are shown on the screen and logged. A sensor error on any thermocouple is a fault.
 
 A reference thermocouple that comes loose reads air temperature. The heating checks do not always catch this, so check the clamps before each session.
 
-The firmware cannot detect plugs in the wrong reader sockets. The reference boards heat too much alike for a reliable check, so read the labels.
+The firmware cannot detect plugs in the wrong reader sockets. The reference zones heat too much alike for a reliable check. Match the zone numbers on the two boards.
 
 ## Starting profiles
 
@@ -138,5 +138,5 @@ The Stop button is a convenience. The emergency stop is the safety control.
 2. All thermocouples, checked in ice water and boiling water.
 3. `safety`, `profile` and `control` with unit tests and a simulated oven.
 4. Outputs and watchdog, with the lamp load.
-5. Tuning with only the reference boards in the oven.
+5. Tuning with only the reference board in the oven.
 6. Offset calibration, then a run with a scrap board.

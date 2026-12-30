@@ -22,17 +22,17 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
-### Reference boards and reader
+### Reference board and reader
 
-- The reference boards and their hardware are described in [pcb/ref_boards.md](../pcb/ref_boards.md).
+- The reference board is described in [pcb/ref_zones.md](../pcb/ref_zones.md). Two copies are bolted together.
 - The thermocouple reader and its parts list are in [pcb/tc_reader](../pcb/tc_reader/README.md).
 - Keep the plugs on all four XE-3586-001. Three fit the reader. The fourth measures real boards during calibration, with a multimeter that has a type K socket.
-- Fix the reference boards inside the evenly heated zone, beside the work area. Real boards must not touch them.
+- Fix the reference board inside the evenly heated area, beside the work area. Real boards must not touch it.
 
 ### Air thermocouple setup
 
 - Cut the heat shrink off the bead end. It is not suitable above 250 °C.
-- Hang the bead in the air stream at board height, 10-20 mm from a reference board. Connect it to the control board's green terminal.
+- Hang the bead in the air stream at board height, 10-20 mm from the reference board. Connect it to the control board's green terminal.
 - Keep the bead off all metal. The MAX31855 reports an error if the bead touches ground.
 - Warm the bead by hand and check that the reading rises. If it falls, swap the wires. Some units have the colors reversed.
 

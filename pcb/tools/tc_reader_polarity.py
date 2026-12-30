@@ -14,7 +14,7 @@ import pcbnew
 b = pcbnew.LoadBoard(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tc_reader/tc_reader.kicad_pcb'))
 left = b.GetBoardEdgesBoundingBox().GetLeft()
 bad = 0
-for n in '246':
+for n in '123':
     sock = b.FindFootprintByReference('J%s01' % n)
     chip = b.FindFootprintByReference('U%s01' % n)
     signal = [p for p in sock.Pads() if p.GetNumber() != 'MP']

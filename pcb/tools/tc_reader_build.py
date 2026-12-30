@@ -37,10 +37,11 @@ def uid(name):
 
 # ------------------------------------------------------------------- design
 
-CHANNELS = ['2L', '4L', '6L']          # Top to bottom on the board.
+CHANNELS = ['1', '2', '3']             # Top to bottom. Same numbers as the ref_zones zones.
+ZONES = {'1': 'LIGHT', '2': 'MEDIUM', '3': 'HEAVY'}
 PITCH = 20.0                           # The SMPW plug is 16.8 wide.
 W, H = 51.0, 74.0
-CY = {'2L': 17.0, '4L': 37.0, '6L': 57.0}
+CY = {'1': 17.0, '2': 37.0, '3': 57.0}
 
 # Parts: key -> (value, manufacturer, MPN, DigiKey number, description, footprint)
 # A blank DigiKey number means that it was not confirmed.
@@ -65,7 +66,7 @@ PARTS = {
     'hole': ('M3', '', '', '', '', 'MountingHole:MountingHole_3.2mm_M3'),
 }
 
-J1_PINS = {'1': '+3V3', '2': 'GND', '3': 'SCK', '4': 'DO', '5': 'CS_2L', '6': 'CS_4L', '7': 'CS_6L'}
+J1_PINS = {'1': '+3V3', '2': 'GND', '3': 'SCK', '4': 'DO', '5': 'CS_1', '6': 'CS_2', '7': 'CS_3'}
 
 # ref -> (part key, symbol, {pad: net})
 DESIGN = {
@@ -285,7 +286,7 @@ class Schematic:
         open(path, 'w').write(
             '(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "%s") (paper "A4")\n'
             '(title_block (title "Nuflow thermocouple reader") (date "%s") (rev "%s") '
-            '(comment 1 "Three type K channels, one per reference board"))\n'
+            '(comment 1 "Three type K channels, one per reference zone"))\n'
             '(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n'
             % (self.root, DATE, REV, lib, '\n'.join(self.items)))
         subprocess.check_call([CLI, 'sch', 'upgrade', '--force', path])
@@ -308,7 +309,7 @@ def build_schematic():
         n = ch[0]
         x, y = 88 * g, (30 + 36 * i) * g      # Center of the MAX31855.
         up, lo = y - 2 * g, y + 2 * g         # T+ and T- rows.
-        s.text('Channel %s: %s-layer reference board' % (ch, n), 14 * g, y - 13 * g, 1.8, True)
+        s.text('Channel %s: %s zone' % (ch, ZONES[ch]), 14 * g, y - 13 * g, 1.8, True)
 
         jx = x - 60 * g
         s.part('J%s01' % n, jx, y, ref_at=(jx - 2 * g, y - 5 * g), value_at=(jx + 5 * g, y + 6 * g), just='left')
@@ -363,8 +364,8 @@ def build_schematic():
     px = x - 4 * g
     s.wire((px, y - 6 * g), (x - 27 * g, y - 6 * g))
     s.wire((px, y - 4 * g), (x - 9 * g, y - 4 * g), (x - 9 * g, y + 12 * g))
-    for k, (net, shape) in enumerate((('SCK', 'input'), ('DO', 'output'), ('CS_2L', 'input'),
-                                      ('CS_4L', 'input'), ('CS_6L', 'input'))):
+    for k, (net, shape) in enumerate((('SCK', 'input'), ('DO', 'output'), ('CS_1', 'input'),
+                                      ('CS_2', 'input'), ('CS_3', 'input'))):
         yy = y + (k * 2 - 2) * g
         s.wire((px, yy), (x - 13 * g, yy))
         s.label(net, x - 13 * g, yy, 180, shape)
@@ -384,7 +385,7 @@ def build_schematic():
     s.text('Notes', 160 * g, 56 * g, 1.8, True)
     s.text('1. Supply is 3.3 V only. The MAX31855 absolute maximum is 4.0 V.\n'
            '2. The chips share SCK and DO. Pull one CS low at a time.\n'
-           '3. R201, R401 and R601 keep every chip off DO while the controller resets.\n'
+           '3. R101, R201 and R301 keep every chip off DO while the controller resets.\n'
            '4. Each chip measures the cold junction with its own die.\n'
            '    Keep each chip beside its socket.\n'
            '5. Do not connect T- to GND or to the chassis. The chip reports a fault.\n'
@@ -598,17 +599,18 @@ def build_board():
         lay.via(cs, 40.0, c + 0.635)
 
         # Silkscreen for the channel.
-        lay.text(ch, 29.8, c - 7.3, 2.2, thick=0.35)
+        lay.text('%s %s' % (ch, ZONES[ch]), 27.4, c - 7.3, 1.4, just=-1, thick=0.25)
         lay.text('-', 20.3, c - 8.7, 1.5, thick=0.25)
         lay.text('+', 20.3, c + 8.7, 1.5, thick=0.25)
-        lay.text(ch, 9.0, c, 2.5, pcbnew.B_SilkS, thick=0.4)
+        lay.text(ch, 9.0, c - 1.6, 2.5, pcbnew.B_SilkS, thick=0.4)
+        lay.text(ZONES[ch], 9.0, c + 1.8, 1.5, pcbnew.B_SilkS, thick=0.25)
         lay.text('-', 14.8, c - 6.85, 1.5, pcbnew.B_SilkS, thick=0.25)
         lay.text('+', 14.8, c + 6.85, 1.5, pcbnew.B_SilkS, thick=0.25)
 
     # Buses.
-    lay.track('+3V3', 0.5, F, (X_3V3, CY['2L'] + 0.635), (X_3V3, CY['6L'] + 6.1))
-    lay.track('SCK', 0.25, F, (X_SCK, CY['2L'] + 1.905), (X_SCK, CY['6L'] + 1.905))
-    lay.track('DO', 0.25, F, (X_DO, CY['2L'] - 1.2), (X_DO, CY['6L'] - 1.2))
+    lay.track('+3V3', 0.5, F, (X_3V3, CY['1'] + 0.635), (X_3V3, CY['3'] + 6.1))
+    lay.track('SCK', 0.25, F, (X_SCK, CY['1'] + 1.905), (X_SCK, CY['3'] + 1.905))
+    lay.track('DO', 0.25, F, (X_DO, CY['1'] - 1.2), (X_DO, CY['3'] - 1.2))
 
     # Cable connector. Pin 1 is at the top.
     lay.place('J1', X_J1, Y_J1, 270, (39.3 + 1.7, 28.2))
@@ -623,12 +625,12 @@ def build_board():
     lay.via('SCK', X_SCK, pin['SCK'])
     lay.track('SCK', 0.25, B, (X_SCK, pin['SCK']), (X_J1, pin['SCK']))
     lay.track('DO', 0.25, F, (X_DO, pin['DO']), (X_J1, pin['DO']))
-    y2, y4, y6 = (CY[c] + 0.635 for c in CHANNELS)
+    y1, y2, y3 = (CY[c] + 0.635 for c in CHANNELS)
     x = 47.4
-    lay.track('CS_2L', 0.25, F, (40.0, y2), (x - 1, y2), (x, y2 + 1), (x, pin['CS_2L'] - 1),
-              (x - 1, pin['CS_2L']), (X_J1, pin['CS_2L']))
-    lay.track('CS_4L', 0.25, F, (40.0, y4), (40.0, pin['CS_4L'] - 1), (41.0, pin['CS_4L']), (X_J1, pin['CS_4L']))
-    lay.track('CS_6L', 0.25, F, (40.0, y6), (40.0, pin['CS_6L'] + 1), (41.0, pin['CS_6L']), (X_J1, pin['CS_6L']))
+    lay.track('CS_1', 0.25, F, (40.0, y1), (x - 1, y1), (x, y1 + 1), (x, pin['CS_1'] - 1),
+              (x - 1, pin['CS_1']), (X_J1, pin['CS_1']))
+    lay.track('CS_2', 0.25, F, (40.0, y2), (40.0, pin['CS_2'] - 1), (41.0, pin['CS_2']), (X_J1, pin['CS_2']))
+    lay.track('CS_3', 0.25, F, (40.0, y3), (40.0, pin['CS_3'] + 1), (41.0, pin['CS_3']), (X_J1, pin['CS_3']))
 
     # Silkscreen.
     for i, n in enumerate(J1_PINS.values()):

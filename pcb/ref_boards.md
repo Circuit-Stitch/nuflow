@@ -2,7 +2,7 @@
 
 Three small boards stay inside the oven. Each one holds a type K thermocouple bead. The firmware uses them to estimate the temperature of a real board.
 
-**Status:** designed and rule-checked. Not ordered, built or tested.
+**Status:** not used. [ref_zones](ref_zones.md) replaces these boards. The parts, assembly steps and clamp checks below also apply to it.
 
 | Project  | Layers | Copper, total | Board thickness | OSH Park, three copies |
 |----------|--------|---------------|-----------------|------------------------|
@@ -16,17 +16,17 @@ Each board is 1.395 square inches. Prices are calculated from the listed rates o
 
 The outline, holes and top side are the same on all three boards. Only the layer count, the stackup and the printed number differ.
 
-| Feature          | Size                                                                     |
-|------------------|--------------------------------------------------------------------------|
-| Outline          | 30 x 30 mm, 2 mm corner radius                                           |
-| Copper           | One pour named THERMAL on every layer, 0.5 mm from the edge              |
-| Standoff holes   | Four 3.2 mm unplated holes, 22 mm apart, 4 mm from the edges             |
-| Standoff keepout | No copper on any layer within 5 mm of the hole center                    |
-| Weave holes      | Two 3 mm unplated holes, 5 mm apart                                      |
-| Lacing holes     | Two 1.5 mm unplated holes, 4.4 mm apart                                  |
-| Cable keepout    | No copper on any layer within 1 mm of the weave and lacing holes         |
-| Bead clamp       | One 2.4 mm plated hole with a 6.5 mm bare copper landing on both sides   |
-| Vias             | 50 vias, 0.3 mm drill. 21 of them surround the clamp.                    |
+| Feature          | Size                                                                   |
+|------------------|------------------------------------------------------------------------|
+| Outline          | 30 x 30 mm, 2 mm corner radius                                         |
+| Copper           | One pour named THERMAL on every layer, 0.5 mm from the edge            |
+| Standoff holes   | Four 3.2 mm unplated holes, 22 mm apart, 4 mm from the edges           |
+| Standoff keepout | No copper on any layer within 5 mm of the hole center                  |
+| Weave holes      | Two 3 mm unplated holes, 5 mm apart                                    |
+| Lacing holes     | Two 1.5 mm unplated holes, 4.4 mm apart                                |
+| Cable keepout    | No copper on any layer within 1 mm of the weave and lacing holes       |
+| Bead clamp       | One 2.4 mm plated hole with a 6.5 mm bare copper landing on both sides |
+| Vias             | 50 vias, 0.3 mm drill. 21 of them surround the clamp.                  |
 
 The keepouts remove about 44% of the copper area. The remaining copper is one unbroken piece per layer.
 
@@ -94,12 +94,12 @@ The calculation uses 1.85 J/(cm³ K) for FR4 and 3.45 J/(cm³ K) for copper. The
 
 The script overwrites all three projects and discards manual edits. It runs without a window. It writes these files:
 
-| Path                        | Contents                                          |
-|-----------------------------|---------------------------------------------------|
-| `lib/nuflow.pretty`         | The four `RefBoard_*` footprints                  |
-| `lib/nuflow_ref.kicad_sym`  | Symbols                                           |
-| `ref_*/renders`             | Top and bottom images, schematic PDF              |
-| `ref_*/reports`             | Electrical and design rule check results          |
-| `ref_*/gerbers`             | Zip file for OSH Park                             |
+| Path                       | Contents                                 |
+|----------------------------|------------------------------------------|
+| `lib/nuflow.pretty`        | The four `RefBoard_*` footprints         |
+| `lib/nuflow_ref.kicad_sym` | Symbols                                  |
+| `ref_*/renders`            | Top and bottom images, schematic PDF     |
+| `ref_*/reports`            | Electrical and design rule check results |
+| `ref_*/gerbers`            | Zip file for OSH Park                    |
 
 Check the layer order in the OSH Park preview before ordering.
