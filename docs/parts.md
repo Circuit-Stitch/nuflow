@@ -14,22 +14,24 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 
 ## Buy now
 
-| Part                                   | Qty | Specification                                                                                                                                                                    | Estimate    |
-|----------------------------------------|-----|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                       | $24.97      |
-| SSR heatsink                           | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical. DigiKey 4008-SSP1HP08-ND                                                        | $13.36      |
-| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                                 | $14.95      |
-| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the board and one for the air. DigiKey 5425-XE-3586-001-ND | $15.17 each |
-| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                      | $48.91      |
-| USB isolator                           | 1   | Full speed, 12 Mbit/s, ADuM3160 or ADuM4160 type. Needed for logging while the oven is on mains                                                                                  | Not priced  |
+| Part                                   | Qty | Specification                                                                                                                                                               | Estimate    |
+|----------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                  | $24.97      |
+| SSR heatsink                           | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical. DigiKey 4008-SSP1HP08-ND                                                   | $13.36      |
+| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                            | $14.95      |
+| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND | $15.17 each |
+| Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                        | $10         |
+| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                 | $48.91      |
+| USB isolator                           | 1   | Full speed, 12 Mbit/s, ADuM3160 or ADuM4160 type. Needed for logging while the oven is on mains                                                                             | Not priced  |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
 ### Thermocouples and reader
 
 - The thermocouple reader and its parts list are in [pcb/tc_reader](../pcb/tc_reader/README.md). The parts list includes the socket pack.
-- Leave the plugs on three XE-3586-001. They fit the reader.
-- Cut the plug off the fourth and connect it to the control board's green terminal. It measures the air.
+- Leave the plugs on all four XE-3586-001. Three fit the reader. The fourth is a spare.
+- Connect the Adafruit 270 to the control board's green terminal. It measures the air. Its bare wires also fit the Adafruit 269 for the oven heating test.
+- Cut the heat shrink off the bead end of the Adafruit 270. It is not suitable above 250 °C.
 - Hang the air bead in the air stream at board height, beside the board. Fix it so that it stays in the same place.
 - Keep the air bead off all metal. The MAX31855 reports an error if the bead touches ground.
 - Warm the bead by hand and check that the reading rises. If it falls, swap the wires.
@@ -38,7 +40,6 @@ The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heats
 
 | Part                              | Decision                                                             |
 |-----------------------------------|----------------------------------------------------------------------|
-| Adafruit 270 thermocouples        | Do not buy. The fourth XE-3586-001 does this job                     |
 | Second SSR                        | Optional spare. A failure stops the oven until a replacement arrives |
 | Second heatsink                   | Do not buy                                                           |
 | Reference board mounting hardware | Wait until the reference board is used                               |
