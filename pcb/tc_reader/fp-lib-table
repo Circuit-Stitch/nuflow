@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tc_reader")(type "KiCad")(uri "${KIPRJMOD}/lib/tc_reader.pretty")(options "")(descr "Parts for this board"))
+)

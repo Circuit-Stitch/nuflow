@@ -1,0 +1,347 @@
+(footprint "Omega_PCC-SMP_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Omega PCC-SMP miniature thermocouple socket, horizontal. Plug opening faces -X")
+	(tags "thermocouple socket PCC-SMP")
+	(property "Reference" "REF**"
+		(at -9 0 0)
+		(layer "F.SilkS")
+		(uuid "23eeb208-b8bc-4b3d-a253-bd981565bbb1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PCC-SMP"
+		(at -9 3 0)
+		(layer "F.Fab")
+		(uuid "c6fc309b-2276-4502-b1a2-e64294ecc301")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "26c95c21-fc01-40f9-85c3-252a0e83d912")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "624e82d5-3a1e-4a1f-a919-01e76a473e79")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -11.7 -7.9)
+		(end -2.2 -7.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6fe29746-2f25-4a88-a973-945008567d61")
+	)
+	(fp_line
+		(start -11.7 7.9)
+		(end -2.2 7.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "373ba6fd-5199-436a-995c-994f0cb68c6a")
+	)
+	(fp_line
+		(start -2.2 -7.9)
+		(end -2.2 -7.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "371ce6d8-9cda-4c7b-8049-e67a440e9618")
+	)
+	(fp_line
+		(start -2.2 -5.4)
+		(end -2.2 5.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d75198a4-8eea-4bcd-880f-5e703421d4f4")
+	)
+	(fp_line
+		(start -2.2 7.9)
+		(end -2.2 7.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b4e5c2dd-6466-4783-9ead-73a294963373")
+	)
+	(fp_line
+		(start -18.55 -8.3)
+		(end -15.2 -8.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4d161a00-ddf3-4518-8445-049ed0699ee7")
+	)
+	(fp_line
+		(start -18.55 8.3)
+		(end -18.55 -8.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4ce4353e-a42e-496a-a189-664c4436ee6a")
+	)
+	(fp_line
+		(start -15.2 -9.55)
+		(end -11.8 -9.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a63dd0d3-6b0c-4081-a7e3-25c366b171e0")
+	)
+	(fp_line
+		(start -15.2 -8.3)
+		(end -15.2 -9.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "97e86a1d-5961-4ece-be69-450d76b3324a")
+	)
+	(fp_line
+		(start -15.2 8.3)
+		(end -18.55 8.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "aec1f852-7de7-4adf-b2c1-f644cc11b78f")
+	)
+	(fp_line
+		(start -15.2 9.55)
+		(end -15.2 8.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a527c807-48f5-4eb3-8f38-ccf580800b76")
+	)
+	(fp_line
+		(start -11.8 -9.55)
+		(end -11.8 -8.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b3895ec2-df04-473e-b0c7-bdd5643abd8d")
+	)
+	(fp_line
+		(start -11.8 -8.5)
+		(end 2.75 -8.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "24efe1f5-5c51-4f32-a4ad-b4212db36c11")
+	)
+	(fp_line
+		(start -11.8 8.5)
+		(end -11.8 9.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5b5dd79d-7fd9-41dd-83ea-df0276405614")
+	)
+	(fp_line
+		(start -11.8 9.55)
+		(end -15.2 9.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "28294bec-9edd-4be8-93b2-87a15cd6335b")
+	)
+	(fp_line
+		(start 2.75 -8.5)
+		(end 2.75 8.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4b6509ba-d5cb-4794-b388-9bdc96b767fc")
+	)
+	(fp_line
+		(start 2.75 8.5)
+		(end -11.8 8.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "81194022-1508-4c15-9932-9939642200f1")
+	)
+	(fp_rect
+		(start -18.3 -7.75)
+		(end -2.3 7.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "107fe1e5-aee9-40da-91f1-acfcc167c9c6")
+	)
+	(fp_rect
+		(start -14.3 -8.05)
+		(end -12.7 8.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "16f1bde3-6e6d-4c77-b6c0-5de4c0f69fc0")
+	)
+	(fp_rect
+		(start -2.3 -7.05)
+		(end 2.5 -1.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "541965cd-3ff6-44da-9caf-95a9c0f3f8ae")
+	)
+	(fp_rect
+		(start -2.3 1.7)
+		(end 2.5 7.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "304f40af-e16c-4227-81d3-5d79451a92d6")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -9 -3 0)
+		(layer "F.Fab")
+		(uuid "0f09c051-8638-4443-9398-c43aca502242")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "-"
+		(at 0.4 -4.2 0)
+		(layer "F.Fab")
+		(uuid "5cdff394-2b98-46ea-b2b5-47522d28f787")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at 0.4 4.2 0)
+		(layer "F.Fab")
+		(uuid "6259c9a7-c2cd-4c21-92c3-d3504714adfc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "+" thru_hole rect
+		(at 0 6.85)
+		(size 2.8 2.8)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "dc2760cd-2c27-405e-9d13-046c8cdd9fae")
+	)
+	(pad "-" thru_hole circle
+		(at 0 -6.85)
+		(size 2.8 2.8)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f745a894-fbd7-4e68-ab1d-a559048a50d2")
+	)
+	(pad "MP" thru_hole circle
+		(at -13.5 -7.85)
+		(size 2.8 2.8)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_width 0.6)
+		(uuid "3912d137-64ff-4d03-98e8-641b97d68fc7")
+	)
+	(pad "MP" thru_hole circle
+		(at -13.5 7.85)
+		(size 2.8 2.8)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_width 0.6)
+		(uuid "516ddea7-6801-4cdb-bd1f-28c56ca0204f")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/3d/PCC-SMP-K.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
