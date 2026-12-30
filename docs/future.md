@@ -2,21 +2,22 @@
 
 None of this is part of the [MVP](mvp.md). Start an item only when real assembly work shows a need for it.
 
-| Item                              | Reason to start it                                            |
-|-----------------------------------|---------------------------------------------------------------|
-| Reference board for control       | Air control does not repeat well enough between runs          |
-| Estimated board temperature       | Reference board data predicts real boards well                |
-| Board offsets and zone selection  | Many different boards need their own correction               |
-| Second heater SSR                 | Top and bottom need separate control to meet the 10 °C spread |
-| Automatic PID tuning              | Manual tuning is needed often                                 |
-| Curves on the screen              | The serial log is not enough                                  |
-| On-device profile editor          | Profiles change often                                         |
-| Calibration library               | Many recipes are in regular use                               |
-| Thermal model, predictive control | Simple control cannot meet the paste limits                   |
-| Automatic board classification    | No known need                                                 |
-| Network and companion apps        | No known need                                                 |
-| New control board                 | The Gaggiuino board cannot do a required job                  |
-| Cosmetic enclosure work           | No known need                                                 |
+| Item                                   | Reason to start it                                                       |
+|----------------------------------------|--------------------------------------------------------------------------|
+| Reference board for control            | Air control does not repeat well enough between runs                     |
+| Estimated board temperature            | Reference board data predicts real boards well                           |
+| Board offsets and zone selection       | Many different boards need their own correction                          |
+| Second heater SSR                      | Top and bottom need separate control to meet the 10 °C spread            |
+| Automatic PID tuning                   | Manual tuning is needed often                                            |
+| Second information page on the display | Operators need more readings during a run                                |
+| Tracking error graph on the display    | The serial log is not enough. The display must support custom characters |
+| On-device profile editor               | Profiles change often                                                    |
+| Calibration library                    | Many recipes are in regular use                                          |
+| Thermal model, predictive control      | Simple control cannot meet the paste limits                              |
+| Automatic board classification         | No known need                                                            |
+| Network and companion apps             | No known need                                                            |
+| New control board                      | The Gaggiuino board cannot do a required job                             |
+| Cosmetic enclosure work                | No known need                                                            |
 
 ## Control from the reference board
 

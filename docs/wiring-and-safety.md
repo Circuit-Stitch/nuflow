@@ -24,7 +24,7 @@ The fan does not pass through the contactor. It keeps running after a trip and s
 
 ```mermaid
 flowchart LR
-    CF[Control fuse] --> ES[Emergency stop] --> DS[Door switch] --> ET[Electronics thermostat 70 °C] --> SR[Safety relay contact] --> COIL[Contactor coil] --> N[Neutral]
+    CF[Control fuse] --> ES[Emergency stop] --> DS[Door switch 1] --> ET[Electronics thermostat 70 °C] --> SR[Safety relay contact] --> COIL[Contactor coil] --> N[Neutral]
 ```
 
 The safety relay closes only while the watchdog circuit receives pulses from the firmware. A stopped or steady signal opens the relay.
@@ -41,7 +41,7 @@ The control task makes each pulse in software. A hardware timer must not make th
 | SSR fails on, air above 270 °C                    | Contactor, opened by an air limit fault         | Yes            |
 | Firmware crashes                                  | Watchdog circuit, contactor                     | No             |
 | Contactor welds shut                              | High-limit thermostat, SSR                      | No             |
-| Door opens                                        | Door switch, contactor                          | No             |
+| Door opens                                        | Door switch 1, contactor                        | No             |
 | Electronics overheat                              | Electronics thermostat, contactor               | No             |
 | Thermocouple breaks or falls off                  | Firmware fault, contactor                       | Yes            |
 | Air thermocouple reads low                        | Second air sensor and heating checks, contactor | Yes            |
@@ -54,39 +54,80 @@ The high-limit thermostat prevents a fire. It trips too high to protect componen
 
 These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bit/gaggiuino/blob/release/stm32-blackpill/src/pindef.h) and photos of the board. **Every pin is provisional.** Confirm each one with a multimeter, with the board unplugged.
 
-| Pin        | Gaggiuino use       | Nuflow use                         |
-|------------|---------------------|------------------------------------|
-| PA5        | Thermocouple clock  | Clock, all thermocouple chips      |
-| PB4        | Thermocouple data   | Data, all thermocouple chips       |
-| PA6        | Thermocouple select | Select, air thermocouple (U2)      |
-| PA8        | None listed         | Select, reader `CS_1`              |
-| PA9        | ESP serial transmit | Select, reader `CS_2`              |
-| PA10       | ESP serial receive  | Select, reader `CS_3`              |
-| PA15       | Boiler relay        | Heater SSR                         |
-| PB12       | Steam valve relay   | Watchdog pulse                     |
-| PB13       | Steam boiler relay  | Spare, for a second heater SSR     |
-| PC14       | Brew switch         | Door state, low-voltage pole       |
-| PC15       | Steam switch        | Contactor state, auxiliary contact |
-| PB10       | None listed         | Display SPI2 clock                 |
-| PB15       | Water sensor        | Display SPI2 data                  |
-| PA4        | None listed         | Display select                     |
-| PB14       | None listed         | Display data/command               |
-| PB1        | None listed         | Display reset                      |
-| PB6, PB7   | I2C to the ADC      | I2C to the touch controller        |
-| PB5        | None listed         | Touch interrupt                    |
-| PB3        | None listed         | Touch reset                        |
-| PA0        | Zero-cross input    | Unused                             |
-| PA1, PC13  | Pump dimmer, valve  | Unused. Hold in the off state      |
-| PA11, PA12 | USB                 | USB                                |
-| PA13, PA14 | Programming (SWD)   | Programming (SWD)                  |
+| Pin        | Gaggiuino use       | Nuflow use                                             |
+|------------|---------------------|--------------------------------------------------------|
+| PA5        | Thermocouple clock  | Clock, all thermocouple chips                          |
+| PB4        | Thermocouple data   | Data, all thermocouple chips                           |
+| PA6        | Thermocouple select | Select, air thermocouple (U2)                          |
+| PA8        | None listed         | Select, reader `CS_1`                                  |
+| PA9        | ESP serial transmit | Select, reader `CS_2`                                  |
+| PA10       | ESP serial receive  | Select, reader `CS_3`                                  |
+| PA15       | Boiler relay        | Heater SSR                                             |
+| PB12       | Steam valve relay   | Watchdog pulse                                         |
+| PB13       | Steam boiler relay  | Spare, for a second heater SSR                         |
+| PC14       | Brew switch         | Door state, from door switch 2                         |
+| PC15       | Steam switch        | Contactor state, auxiliary contact                     |
+| PB10, PB14 | None listed         | Unused                                                 |
+| PB15       | Water sensor        | Unused                                                 |
+| PA4, PB1   | None listed         | Unused                                                 |
+| PB6, PB7   | I2C to the ADC      | I2C to the encoder and display. PB6 is SCL, PB7 is SDA |
+| PB5        | None listed         | START button                                           |
+| PB3        | None listed         | STOP button                                            |
+| PA0        | Zero-cross input    | Unused                                                 |
+| PA1, PC13  | Pump dimmer, valve  | Unused. Hold in the off state                          |
+| PA11, PA12 | USB                 | USB                                                    |
+| PA13, PA14 | Programming (SWD)   | Programming (SWD)                                      |
 
 - `PB12` and `PB13` probably drive the `R1` and `R2` connector.
 - `PA15` probably drives the 2-pin connector beside `J8`. Find it before connecting the SSR.
 - `PA15` has a pull-up while the chip resets, so the SSR may turn on briefly. The contactor is open at that time. Measure this, and add a pull-down if it happens.
-- The display backlight connects to 3.3 V if the module allows it.
+- START and STOP each connect their pin to GND when pressed. Use pull-ups to 3.3 V.
 - The reader runs on 3.3 V only. Its connector is wired in the order printed on the board.
 - Keep the reader outside the hot zone and out of the exhaust air.
 - Leave the `P` and `3` mains terminals empty. They are not rated for the heater.
+
+## Front panel
+
+The front panel wiring is provisional. The display and adapter work with a Pico 2. They have not been tested with the BlackPill or the encoder.
+
+| Device         | I2C address                       | Supply       | Bus side                            |
+|----------------|-----------------------------------|--------------|-------------------------------------|
+| Rotary encoder | 0x36                              | 3.3 V        | BlackPill side of the level shifter |
+| VFD adapter v4 | 0x38, with JP1-JP3 bridged to GND | 5 V and 18 V | 5 V side of the level shifter       |
+
+- The adapter pulls SDA and SCL up to 5 V. The level shifter separates them from the 3.3 V bus.
+- Run the bus at 100 kHz.
+- Match adapter wires by signal name. Its J2 pin order differs from the encoder's STEMMA QT connector.
+- Leave display pin 15 open.
+- Do not close the encoder's A1 address jumper. It selects 0x38, the display's address.
+- The lit display and its boost converter draw 0.635 A from 5 V. The control board supply is rated 2 A.
+
+Check these before relying on the panel:
+
+1. Trace the control board's I2C pull-ups and ADC connections.
+2. Run the encoder and display together from the BlackPill.
+3. Measure the 5 V supply during a cold start with the relays on.
+4. Compare thermocouple readings with the display off, lit and updating.
+
+## Door switch
+
+Two Omron Z-15GQ-B switches sit side by side. The closed door presses both plungers.
+
+| Switch | Contacts   | Circuit                 |
+|--------|------------|-------------------------|
+| 1      | COM and NO | Contactor coil, 120 VAC |
+| 2      | COM and NO | `PC14` to GND           |
+
+- Both circuits are closed only while the door is shut.
+- Switch 1 opens the contactor without the firmware.
+- Fit a 330 Ω pull-up from `PC14` to 3.3 V. It puts about 10 mA through switch 2.
+- An open contact or broken wire on switch 2 reads as an open door.
+- If switch 2 gives false door faults, replace it with a gold-contact switch.
+- Do not pass heater current through either switch.
+- Mount both switches outside the chamber, away from the door gap and exhaust. Check their temperature limit in the data sheet.
+- Cover the 120 VAC terminals and ground the bracket.
+- Give the door its own hard stop. The plungers must not stop the door.
+- Set the bracket so both switches open as soon as the door starts to open.
 
 ## Construction rules
 
@@ -96,7 +137,8 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 - Use crimped terminals for mains. Do not rely on solder joints.
 - Use strain relief on the power cord.
 - Put the thermostat bulb in the air stream near the elements. It must not touch them.
-- Keep display wires under 200 mm and away from the chamber wall.
+- Keep display and encoder wires away from the chamber wall.
+- Keep the 18 V boost converter away from the thermocouple wires.
 - Vent fumes outdoors or through a filter.
 - Never leave the oven running unattended.
 

@@ -40,7 +40,7 @@ Only the first solder alloy is needed for this list. Validate each other alloy b
 | No firmware                    | Everything after the oven heating test | Follow the work order in [firmware.md](firmware.md)                   |
 | Solder alloy not chosen        | Final profile                          | Choose the paste for the first boards                                  |
 
-These are not blockers: the reference board, touch input, profiles for the other two alloys, a spare SSR and a 250 x 200 mm even area.
+These are not blockers: the reference board, profiles for the other two alloys, a spare SSR and a 250 x 200 mm even area.
 
 ## Shortest path to the first reflow
 
@@ -58,8 +58,9 @@ Tracks A, B and C can run at the same time.
 1. Read one thermocouple with the Adafruit 269. The heating test uses this setup.
 2. Trace the control board and confirm the pin map.
 3. Build the reader and check all four channels.
-4. Write the safety, control and logging firmware.
-5. Design and build the watchdog circuit.
+4. Run the display and encoder together from the BlackPill.
+5. Write the safety, control and logging firmware.
+6. Design and build the watchdog circuit.
 
 **Track C: people and materials**
 

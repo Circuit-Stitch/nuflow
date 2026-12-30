@@ -1,6 +1,6 @@
 # Nuflow
 
-Nuflow is a solder reflow oven for assembling Circuit Stitch boards in house. It is a converted Avantco CO-14 convection oven, controlled by a spare Gaggiuino control board and a 2.8" screen.
+Nuflow is a solder reflow oven for assembling Circuit Stitch boards in house. It is a converted Avantco CO-14 convection oven, controlled by a spare Gaggiuino control board and a front panel with a 40 x 2 character display, a rotary encoder and START and STOP buttons.
 
 **Status:** planning. Nothing is built or tested.
 
@@ -47,6 +47,6 @@ The plan and the blockers are in [docs/mvp.md](docs/mvp.md). The first three act
 
 - Choose the first solder alloy.
 - Confirm the tallest part.
-- Read the display driver from the label on the module.
+- Confirm the encoder board and test it on one I2C bus with the display.
 - Confirm the control board version and pin map.
 - Design the watchdog circuit.

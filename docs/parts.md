@@ -8,7 +8,12 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 |---------------------------------------|-----------|-----------------------------------------------------------------------------------|
 | Gaggiuino control board               | About 10  | Has a 5 V, 2 A Mean Well IRM-10-5 supply and a MAX31855K thermocouple reader (U2) |
 | STM32F411CEU6 BlackPill               | 2 ordered | Check the chip marking and pin labels                                             |
-| 2.8" 240 x 320 SPI capacitive display | 1 ordered | Driver is ST7796S, ILI9341 or ST7789. Not confirmed                               |
+| Noritake CU40025SCPB-U5A display      | About 20  | 40 x 2 characters, vacuum fluorescent (VFD). Needs 5 V and 18 V                   |
+| VFD adapter v4                        | On hand   | Connects the display to I2C. Tested with a Pico 2                                 |
+| 18 V boost converter                  | On hand   | Makes the display's 18 V from 5 V. Used in the adapter test                       |
+| Adafruit I2C QT rotary encoder        | On hand   | Knob with push switch. Confirm the exact board                                    |
+| Omron Z-15GQ-B switch                 | 2         | Plunger switch, 15 A at 125 VAC. Both are used as the door switch                 |
+| 2.8" 240 x 320 SPI capacitive display | 1 ordered | Spare. Not used in the MVP                                                        |
 | Avantco CO-14 convection oven         | 1 ordered | 120 V, 1440 W, 12 A. Ordered 2026-12-30 for $294.96 with tax                      |
 | Kapton tape                           | On hand   | Holds the beads during profiling                                                  |
 
@@ -22,6 +27,8 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 | Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND | $15.17 each |
 | Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                        | $10         |
 | Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                 | $48.91      |
+| I2C level shifter                      | 1   | Bidirectional, 3.3 V to 5 V. Candidate: Adafruit 757                                                                                                                        | $4          |
+| START and STOP buttons                 | 2   | Momentary, normally open, panel mount                                                                                                                                       | Not priced  |
 | USB isolator                           | 1   | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side                                         | $35         |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
@@ -54,7 +61,7 @@ The oven draws 12 A. Confirm that on its rating label before buying these parts.
 | Contactor              | 1   | 30 A contacts, 120 VAC coil, with an auxiliary contact. Candidate: ABB DP30C2P-1. Confirm its auxiliary contacts in the data sheet |
 | High-limit thermostat  | 1   | Manual reset, normally closed, 288-300 °C (550-572 °F), rated for at least 15 A at 120 VAC. No part found yet                      |
 | Emergency stop         | 1   | Latching, normally closed contact, 120 VAC                                                                                         |
-| Door switch            | 1   | Two poles: one 120 VAC, one low voltage. Closed when the door is shut                                                              |
+| Door switch bracket    | 1   | Grounded metal. Holds both Z-15GQ-B switches outside the chamber, with a cover over the 120 VAC terminals                          |
 | Electronics thermostat | 1   | Normally closed, opens at 70 °C, 120 VAC. Candidate: Honeywell 2455RM-90820468, manual reset                                       |
 | Safety relay           | 1   | 5 V coil, contact rated for the contactor coil                                                                                     |
 | Main fuse or breaker   | 1   | 15 A                                                                                                                               |
