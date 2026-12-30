@@ -163,7 +163,9 @@ def write_libs():
 
     open(PROJ + '/fp-lib-table', 'w').write(
         '(fp_lib_table\n  (version 7)\n  (lib (name "tc_reader")(type "KiCad")'
-        '(uri "${KIPRJMOD}/lib/tc_reader.pretty")(options "")(descr "Parts for this board"))\n)\n')
+        '(uri "${KIPRJMOD}/lib/tc_reader.pretty")(options "")(descr "Parts for this board"))\n'
+        '  (lib (name "nuflow")(type "KiCad")(uri "${KIPRJMOD}/../lib/nuflow.pretty")(options "")'
+        '(descr "Nuflow footprints"))\n)\n')
     open(PROJ + '/sym-lib-table', 'w').write(
         '(sym_lib_table\n  (version 7)\n  (lib (name "tc_reader")(type "KiCad")'
         '(uri "${KIPRJMOD}/lib/tc_reader.kicad_sym")(options "")(descr "Parts for this board"))\n)\n')
@@ -643,6 +645,16 @@ def build_board():
     lay.text('NUFLOW TC READER  REV %s' % REV, 25.5, 3.5, 1.2, pcbnew.B_SilkS)
     lay.text('3.3 V ONLY', 34.0, 23.5, 1.2, pcbnew.B_SilkS, thick=0.2)
     lay.text('KEEP TC JUNCTIONS OFF GND', 25.5, H - 3.5, 1.0, pcbnew.B_SilkS)
+
+    # Logos on the back, in the clear strip between channels 2 and 3.
+    for i, (name, x) in enumerate((('KiCad_Designed_With', 40.3), ('Open_Source_Hardware', 29.4),
+                                   ('Circuit_Stitch', 23.0))):
+        fp = pcbnew.FootprintLoad(PROJ + '/../lib/nuflow.pretty', name)
+        fp.SetFPID(pcbnew.LIB_ID('nuflow', name))
+        fp.SetReference('LOGO%d' % (i + 1))
+        b.Add(fp)
+        fp.SetPosition(pt(x, 49.7))
+        fp.Flip(pt(x, 49.7), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
 
     lay.zone(F)
     lay.zone(B)
