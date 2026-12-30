@@ -454,6 +454,10 @@ class Layout:
                 # KiCad puts a slash in front of nets named by local labels.
                 pad.SetNet(self.net(full(net)))
         t = fp.Reference()
+        if key == 'hole':
+            # Keep copper out from under a 7 mm washer.
+            for pad in fp.Pads():
+                pad.SetLocalClearance(mm(2.0))
         if ref_at is None:
             t.SetVisible(False)
         else:
@@ -644,10 +648,12 @@ def build_board():
     b.GetTitleBlock().SetTitle('Nuflow thermocouple reader')
     b.GetTitleBlock().SetRevision(REV)
     b.GetTitleBlock().SetDate(DATE)
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     path = PROJ + '/%s.kicad_pcb' % NAME
     pcbnew.SaveBoard(path, b)
     write_stackup(path)
+    # Fill the zones here. The command line tool reads the limits from the
+    # project file, and the Python API does not.
+    subprocess.check_call([CLI, 'pcb', 'drc', '--refill-zones', '--save-board', '-o', os.devnull, path])
 
 
 def stitch(lay):

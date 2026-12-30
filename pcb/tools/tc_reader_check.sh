@@ -7,7 +7,8 @@ cd "$(dirname "$0")/../tc_reader"
 T=$(mktemp -d)
 
 $CLI sch erc --severity-all --exit-code-violations -o "$T/erc.rpt" tc_reader.kicad_sch || { cat "$T/erc.rpt"; exit 1; }
-$CLI pcb drc --schematic-parity --severity-all --refill-zones --exit-code-violations -o "$T/drc.rpt" tc_reader.kicad_pcb \
+# No --refill-zones: this tests the saved copper, which the gerbers use.
+$CLI pcb drc --schematic-parity --severity-all --exit-code-violations -o "$T/drc.rpt" tc_reader.kicad_pcb \
   || { cat "$T/drc.rpt"; exit 1; }
 cat "$T/erc.rpt" "$T/drc.rpt"
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 -B ../tools/tc_reader_polarity.py

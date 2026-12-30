@@ -30,6 +30,7 @@ Each channel has the same parts:
 | Board                   | 51 x 74 mm, 2 layers, 1.6 mm, ENIG         |
 | Mounting holes          | Four M3, unplated, 43.5 x 66.5 mm apart    |
 | Hole to board edge      | 3.75 mm from hole center                   |
+| Copper around each hole | None within 3.6 mm of the hole center      |
 | Socket pitch            | 20 mm. An Omega SMPW plug is 16.8 mm wide  |
 | Socket front            | 0.5 mm past the left board edge            |
 | Height above the board  | About 6.7 mm at the sockets, without plugs |
