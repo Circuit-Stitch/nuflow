@@ -16,7 +16,7 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 |-----------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------|-------------|
 | Solid state relay (SSR)                 | 2   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. One is a spare. DigiKey 4008-SSP1A125BDT-ND              | $24.97 each |
 | SSR heatsink                            | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical.                                        | $15-25      |
-| Thermocouple module                     | 1   | Adafruit 269: MAX31855K, type K. For tests before the reader is built. Power `Vin` from 3.3 V.                                          | $15-20      |
+| Test reader board (not a thermocouple)  | 1   | Adafruit 269: MAX31855K, type K. For tests before the reader is built. Power `Vin` from 3.3 V.                                          | $15-20      |
 | Reference and calibration thermocouples | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. DigiKey 5425-XE-3586-001-ND | $15.17 each |
 | Air thermocouple                        | 2   | Adafruit 270: type K, 24 AWG, glass braid, bare bead, 1 m, 500 °C. One is a spare.                                                      | $10 each    |
 
