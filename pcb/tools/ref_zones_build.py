@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build ref_zones, the 4 layer board with three reference sections.
+"""Build ref_zones, the board with three reference sections.
+
+The board has 2 layers, 2 oz copper and 0.8 mm thickness. Two copies are bolted
+together to make one 1.6 mm reference.
 
 Run this script with the Python that ships inside KiCad 10. It has no GUI.
-It overwrites pcb/ref_zones and four footprints in pcb/lib/nuflow.pretty.
+It overwrites pcb/ref_zones and three footprints in pcb/lib/nuflow.pretty.
 Shared geometry helpers and the stackup come from ref_boards_build.py.
 All dimensions are in millimeters. The board origin is the top left corner.
 """
@@ -15,7 +18,11 @@ import pcbnew
 import ref_boards_build as rb
 
 PROJ = "ref_zones"
-LAYERS = 4
+LAYERS = 2
+STACKED = 2
+# OSH Park 2 oz, 0.8 mm service. The dielectric loss is a typical value.
+rb.BOARDS[LAYERS] = dict(copper=[0.0711] * 2, price=5, rule=0.1524, ring=0.127, drill=0.254,
+                         diel=[("core", 0.711, "VT-47", 4.27, 0.02)])
 W, H, CORNER_R = 46.0, 53.0, 2.0
 SECTION_H, SLOT_W = 16.0, 2.5
 SLOT_X = (13.5, 35.5)
@@ -31,8 +38,8 @@ HATCH_LINE = HATCH_GAP * (math.sqrt(2) - 1)
 
 SECTIONS = [
     dict(name="LIGHT", layers=[0], clamp="Front", stitch=None),
-    dict(name="MEDIUM", layers=[0, 3], clamp="Outer", stitch="edge"),
-    dict(name="HEAVY", layers=[0, 1, 2, 3], clamp="All", stitch="dense"),
+    dict(name="MEDIUM", layers=[0], clamp="Front", stitch=None),
+    dict(name="HEAVY", layers=[0, 1], clamp="All", stitch="dense"),
 ]
 for i, s in enumerate(SECTIONS):
     s["y"] = SECTION_H / 2 + i * (SECTION_H + SLOT_W)
@@ -43,7 +50,6 @@ SLOT_Y = [SECTION_H + SLOT_W / 2 + i * (SECTION_H + SLOT_W) for i in range(2)]
 def write_footprints():
     small = rb.CLAMP_DRILL + 0.6
     sizes = {"Front": (rb.LANDING_D, small, small),
-             "Outer": (rb.LANDING_D, small, rb.LANDING_D),
              "All": (rb.LANDING_D,) * 3}
     for kind, (front, inner, back) in sizes.items():
         name = f"RefZone_BeadClamp_M2_{kind}"
@@ -118,8 +124,8 @@ def write_schematic():
         body += rb.sch_symbol(PROJ, root, f"#FLG0{i + 1}", "CopperDriven", "CopperDriven",
                               "", x + 25.4, y, val_dy=-5.08)
         body += text(["One hatched layer, top.\\nAbout 50% copper. No vias.",
-                      "Solid top and bottom.\\nVias at the edge only.",
-                      "Solid on all four layers.\\nDense vias."][i], 215.9, y - 5.08)
+                      "Solid top, bare bottom.\\nNo vias.",
+                      "Solid top and bottom.\\nDense vias."][i], 215.9, y - 5.08)
     body += text("Standoff holes and thermal slots, unplated", 38.1, 40.64)
     body += text("Cable strain relief, unplated. One row for each section.", 38.1, 68.58)
     body += text("The three nets must stay isolated from each other and from the chassis.\n"
@@ -242,7 +248,8 @@ def write_board():
     rb.add_text(board, "CABLES", 5.5, 2.6, 1.0)
     rb.add_text(board, "NUFLOW", 5.5, H - 2.6, 1.0)
     for text, y, h in [("NUFLOW", 4.0, 2.0), ("3-ZONE REFERENCE", 7.4, 1.2),
-                       ("ONE BOARD, DO NOT SPLIT", 10.4, 1.0)]:
+                       ("ONE BOARD, DO NOT SPLIT", 10.4, 1.0),
+                       ("USE TWO, SAME SIDE UP", 13.0, 1.0)]:
         rb.add_text(board, text, 32.5, y, h, pcbnew.B_SilkS)
     board.Save(str(path))
 
@@ -287,7 +294,8 @@ def report():
             "vias": len(vias), "copper_mm2": areas, "pour_pieces": pieces,
             "top_cover": round(areas[0] / ((COPPER_X[1] - COPPER_X[0]) * (SECTION_H - 1)), 3),
             "J_per_K": round(fr4 + copper, 3),
-            "J_per_cm2_K": round((fr4 + copper) / section * 100, 4)}
+            "J_per_cm2_K": round((fr4 + copper) / section * 100, 4),
+            "stacked_J_per_cm2_K": round(STACKED * (fr4 + copper) / section * 100, 4)}
     return out
 
 
