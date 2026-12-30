@@ -12,29 +12,36 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 
 ## Buy now
 
-| Part                                    | Qty | Specification                                                                                                                           | Estimate    |
-|-----------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| Solid state relay (SSR)                 | 2   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. One is a spare. DigiKey 4008-SSP1A125BDT-ND              | $24.97 each |
-| SSR heatsink                            | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical.                                        | $15-25      |
-| Test reader board (not a thermocouple)  | 1   | Adafruit 269: MAX31855K, type K. For tests before the reader is built. Power `Vin` from 3.3 V.                                          | $15-20      |
-| Reference and calibration thermocouples | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. DigiKey 5425-XE-3586-001-ND | $15.17 each |
-| Air thermocouple                        | 2   | Adafruit 270: type K, 24 AWG, glass braid, bare bead, 1 m, 500 °C. One is a spare.                                                      | $10 each    |
+| Part                                   | Qty | Specification                                                                                                                                                                    | Estimate    |
+|----------------------------------------|-----|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                       | $24.97      |
+| SSR heatsink                           | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical. DigiKey 4008-SSP1HP08-ND                                                        | $13.36      |
+| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                                 | $14.95      |
+| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the board and one for the air. DigiKey 5425-XE-3586-001-ND | $15.17 each |
+| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                      | $48.91      |
+| USB isolator                           | 1   | Full speed, 12 Mbit/s, ADuM3160 or ADuM4160 type. Needed for logging while the oven is on mains                                                                                  | Not priced  |
+| Kapton tape                            | 1   | Holds the beads during profiling                                                                                                                                                 | Not priced  |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
-### Reference board and reader
+### Thermocouples and reader
 
-- The reference board is described in [pcb/ref_zones.md](../pcb/ref_zones.md). Two copies are bolted together.
-- The thermocouple reader and its parts list are in [pcb/tc_reader](../pcb/tc_reader/README.md).
-- Keep the plugs on all four XE-3586-001. Three fit the reader. The fourth measures real boards during calibration, with a multimeter that has a type K socket.
-- Fix the reference board inside the evenly heated area, beside the work area. Real boards must not touch it.
+- The thermocouple reader and its parts list are in [pcb/tc_reader](../pcb/tc_reader/README.md). The parts list includes the socket pack.
+- Leave the plugs on three XE-3586-001. They fit the reader.
+- Cut the plug off the fourth and connect it to the control board's green terminal. It measures the air.
+- Hang the air bead in the air stream at board height, beside the board. Fix it so that it stays in the same place.
+- Keep the air bead off all metal. The MAX31855 reports an error if the bead touches ground.
+- Warm the bead by hand and check that the reading rises. If it falls, swap the wires.
 
-### Air thermocouple setup
+### Not needed for the MVP
 
-- Cut the heat shrink off the bead end. It is not suitable above 250 °C.
-- Hang the bead in the air stream at board height, 10-20 mm from the reference board. Connect it to the control board's green terminal.
-- Keep the bead off all metal. The MAX31855 reports an error if the bead touches ground.
-- Warm the bead by hand and check that the reading rises. If it falls, swap the wires. Some units have the colors reversed.
+| Part                              | Decision                                                             |
+|-----------------------------------|----------------------------------------------------------------------|
+| Adafruit 270 thermocouples        | Do not buy. The fourth XE-3586-001 does this job                     |
+| Second SSR                        | Optional spare. A failure stops the oven until a replacement arrives |
+| Second heatsink                   | Do not buy                                                           |
+| Reference board mounting hardware | Wait until the reference board is used                               |
+| More display modules              | Do not buy                                                           |
 
 ## Buy after the oven is chosen
 
@@ -57,23 +64,24 @@ The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heats
 
 ## Oven requirements
 
-| Item          | Value                                                             |
-|---------------|-------------------------------------------------------------------|
-| Interior      | At least 300 x 250 x 150 mm (W x D x H)                           |
-| Power         | 1500-1800 W at 120 V                                              |
-| Fan           | Built-in convection fan                                           |
-| Controls      | Mechanical knobs. These are easier to bypass than a digital board |
-| Interior face | Bare or aluminized metal. No nonstick coating                     |
+| Item          | Value                                                                   |
+|---------------|-------------------------------------------------------------------------|
+| Interior      | At least 300 x 250 x 150 mm (W x D x H). `large_board` is 170 x 100 mm |
+| Power         | 1500-1800 W at 120 V                                                    |
+| Fan           | Built-in convection fan                                                 |
+| Controls      | Mechanical knobs. These are easier to bypass than a digital board       |
+| Interior face | Bare or aluminized metal. No nonstick coating                           |
 
 ### Heating test
 
 Do this test before changing the oven. The oven must stay returnable.
 
-1. Tape a thermocouple to a scrap PCB with Kapton tape.
-2. Put the PCB in the middle of the oven.
-3. Set maximum heat with the fan on.
-4. Log the board temperature every 5 seconds until it reaches 240 °C.
-5. Stop at 250 °C, or after 10 minutes.
+1. Connect the Adafruit 269 to a BlackPill on USB power.
+2. Tape a thermocouple to a scrap PCB with Kapton tape.
+3. Put the PCB in the middle of the oven.
+4. Set maximum heat with the fan on.
+5. Log the board temperature every 5 seconds until it reaches 240 °C.
+6. Stop at 250 °C, or after 10 minutes.
 
 The target is 1 °C/s or faster between 150 and 240 °C. An unmodified oven that reaches 0.7 °C/s is still a candidate, because insulation will help.
 

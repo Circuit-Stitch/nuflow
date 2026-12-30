@@ -29,20 +29,24 @@ flowchart LR
 
 The safety relay closes only while the watchdog circuit receives pulses from the firmware. A stopped or steady signal opens the relay.
 
+The watchdog circuit is not designed yet. The heater must not be powered without it.
+
 The control task makes each pulse in software. A hardware timer must not make the pulses, because a timer keeps running after a firmware crash.
 
 ## Protection
 
-| Failure                          | What stops the heat                     | Needs firmware |
-|----------------------------------|-----------------------------------------|----------------|
-| SSR fails on                     | High-limit thermostat                   | No             |
-| SSR fails on, air above 270 °C   | Contactor, opened by an air limit fault | Yes            |
-| Firmware crashes                 | Watchdog circuit, contactor             | No             |
-| Contactor welds shut             | High-limit thermostat, SSR              | No             |
-| Door opens                       | Door switch, contactor                  | No             |
-| Electronics overheat             | Electronics thermostat, contactor       | No             |
-| Thermocouple breaks or falls off | Firmware fault, contactor               | Yes            |
-| Short circuit                    | Main fuse                               | No             |
+| Failure                                           | What stops the heat                             | Needs firmware |
+|---------------------------------------------------|-------------------------------------------------|----------------|
+| SSR fails on                                      | High-limit thermostat                           | No             |
+| SSR fails on, air above 270 °C                    | Contactor, opened by an air limit fault         | Yes            |
+| Firmware crashes                                  | Watchdog circuit, contactor                     | No             |
+| Contactor welds shut                              | High-limit thermostat, SSR                      | No             |
+| Door opens                                        | Door switch, contactor                          | No             |
+| Electronics overheat                              | Electronics thermostat, contactor               | No             |
+| Thermocouple breaks or falls off                  | Firmware fault, contactor                       | Yes            |
+| Air thermocouple reads low                        | Second air sensor and heating checks, contactor | Yes            |
+| Air thermocouple reads low and firmware misses it | High-limit thermostat                           | No             |
+| Short circuit                                     | Main fuse                                       | No             |
 
 The high-limit thermostat prevents a fire. It trips too high to protect components. The firmware limits protect the components.
 
@@ -55,9 +59,9 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 | PA5        | Thermocouple clock  | Clock, all thermocouple chips      |
 | PB4        | Thermocouple data   | Data, all thermocouple chips       |
 | PA6        | Thermocouple select | Select, air thermocouple (U2)      |
-| PA8        | None listed         | Select, reader `CS_1` (Light)      |
-| PA9        | ESP serial transmit | Select, reader `CS_2` (Medium)     |
-| PA10       | ESP serial receive  | Select, reader `CS_3` (Heavy)      |
+| PA8        | None listed         | Select, reader `CS_1`              |
+| PA9        | ESP serial transmit | Select, reader `CS_2`              |
+| PA10       | ESP serial receive  | Select, reader `CS_3`              |
 | PA15       | Boiler relay        | Heater SSR                         |
 | PB12       | Steam valve relay   | Watchdog pulse                     |
 | PB13       | Steam boiler relay  | Spare, for a second heater SSR     |
@@ -98,20 +102,22 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 
 ## Checks before connecting the heater
 
-Use USB power for firmware work. **Never connect USB and mains together** unless the USB port is isolated.
+Use USB power for firmware work. **Never connect USB and mains together** unless a USB isolator is in the cable.
+
+Logging during a run needs the isolator. Keep its 5 V output disconnected from the BlackPill, because the control board already supplies 5 V. Check this with a multimeter before the first run.
 
 Use a 60-100 W incandescent lamp in place of the heater. Every check must pass.
 
-| Check                                              | Pass                                               |
-|----------------------------------------------------|----------------------------------------------------|
-| Ground resistance from the plug to each metal part | Under 0.1 Ω                                        |
-| Press the emergency stop                           | Lamp goes off and stays off                        |
-| Open the door                                      | Lamp goes off. Closing it does not restart the run |
-| Halt the firmware with a debugger                  | Contactor opens within 1 second                    |
-| Hold the watchdog pin high, then low               | Contactor stays open                               |
-| Reset the BlackPill                                | Contactor opens                                    |
-| Unplug each thermocouple in turn                   | Contactor opens and the fault shows                |
-| Bypass the SSR                                     | Lamp turns on only with the contactor closed       |
-| Open the high-limit thermostat circuit             | Lamp goes off                                      |
+| Check                                                        | Pass                                               |
+|--------------------------------------------------------------|----------------------------------------------------|
+| Ground resistance from the plug to each metal part           | Under 0.1 Ω                                        |
+| Press the emergency stop                                     | Lamp goes off and stays off                        |
+| Open the door                                                | Lamp goes off. Closing it does not restart the run |
+| Halt the firmware with a debugger                            | Contactor opens within 1 second                    |
+| Hold the watchdog pin high, then low                         | Contactor stays open                               |
+| Reset the BlackPill                                          | Contactor opens                                    |
+| Unplug each required thermocouple in turn, in both run types | Contactor opens and the fault shows                |
+| Bypass the SSR                                               | Lamp turns on only with the contactor closed       |
+| Open the high-limit thermostat circuit                       | Lamp goes off                                      |
 
 After the heater is connected, bypass the SSR once and confirm that the high-limit thermostat trips near its rated temperature. Use an empty oven, stay beside it, and cut power by hand if the air reaches 320 °C.

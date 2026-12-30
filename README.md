@@ -1,55 +1,52 @@
 # Nuflow
 
-Nuflow is a solder reflow oven. It is a converted convection toaster oven, controlled by a spare Gaggiuino control board and a 2.8" touch screen.
+Nuflow is a solder reflow oven for assembling Circuit Stitch boards in house. It is a converted convection toaster oven, controlled by a spare Gaggiuino control board and a 2.8" screen.
 
 **Status:** planning. Nothing is built or tested.
 
 ## Requirements
 
-| Item                  | Value                                                          |
-|-----------------------|----------------------------------------------------------------|
-| Evenly heated tray    | 250 x 200 mm                                                   |
-| Evenness target       | 10 °C or less between any two points on the test board at peak |
-| Tallest part          | 25 mm (assumed)                                                |
-| Clearance under board | 15 mm, for parts on the second side                            |
-| Solder                | SAC305, Sn63Pb37 and SnBi                                      |
-| Supply                | 120 V, 60 Hz                                                   |
-| Worst-case test board | Generic, 170 x 100 mm                 |
+| Item                  | Value                                                             |
+|-----------------------|-------------------------------------------------------------------|
+| Evenly heated area    | Must fit `large_board`. The target is 250 x 200 mm where practical |
+| Evenness target       | 10 °C or less across the representative assembly at peak          |
+| Tallest part          | 25 mm (assumed)                                                   |
+| Clearance under board | 15 mm, for parts on the second side                               |
+| Solder                | SAC305, Sn63Pb37 and SnBi. One alloy is validated first           |
+| Supply                | 120 V, 60 Hz                                                      |
+| Representative board  | Generic, 170 x 100 mm                    |
 
 ## How it works
 
 - A fan moves hot air around the board.
 - A metal baffle blocks direct infrared from the elements.
-- A reference board stays in the oven. It has a light, a medium and a heavy zone, each with its own thermocouple. A fourth thermocouple measures the air.
-- The user picks the zone that heats most like the real board.
-- Each board design has a saved offset between the chosen zone and the real board.
-- The firmware controls the estimated board temperature and limits the air temperature.
+- The firmware controls the air temperature with a saved recipe.
+- Each recipe is found once, with three thermocouples on a sacrificial board. Production boards do not need thermocouples.
 - A thermostat and a contactor can each cut heater power without the firmware.
 
 ## Documents
 
 | File                                                   | Contents                                     |
 |--------------------------------------------------------|----------------------------------------------|
+| [docs/mvp.md](docs/mvp.md)                             | Scope, definition of done, blockers and plan |
+| [docs/future.md](docs/future.md)                       | Deferred features                            |
 | [docs/parts.md](docs/parts.md)                         | Parts list and oven requirements             |
 | [docs/wiring-and-safety.md](docs/wiring-and-safety.md) | Mains wiring, pin map, safety and checks     |
 | [docs/firmware.md](docs/firmware.md)                   | Firmware structure, faults and profiles      |
 | [pcb/README.md](pcb/README.md)                         | Circuit boards, their status and order files |
 
-## Build order
+## Next steps
 
-1. Check the BlackPills and the display on USB power.
-2. Trace the control board with a multimeter and confirm the pin map.
-3. Buy the oven and measure its heating rate before changing it.
-4. Add the insulation, baffle and board rails.
-5. Build the mains wiring and pass every safety check with a lamp as the load.
-6. Connect the heater and tune the control.
-7. Map the tray temperature.
-8. Calibrate the offset for the first board design, then solder a scrap board.
+The plan and the blockers are in [docs/mvp.md](docs/mvp.md). The first three actions are:
+
+1. Choose the oven.
+2. Find a qualified person to review the mains wiring.
+3. Read a thermocouple with the BlackPill and the Adafruit 269 on USB power.
 
 ## Open items
 
+- Choose the first solder alloy.
 - Confirm the tallest part.
 - Read the display driver from the label on the module.
 - Confirm the control board version and pin map.
 - Design the watchdog circuit.
-- Measure how differently the three reference zones heat. The calculated spread is 19%.

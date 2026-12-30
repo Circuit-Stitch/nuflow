@@ -4,6 +4,8 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 
 **Status:** revision 1 ordered from OSH Park on 2026-12-30, one set of three. Not built or tested. Use a new revision number for any later change.
 
+**Use:** optional. It checks repeatability and collects data. The [MVP](../docs/mvp.md) does not depend on it.
+
 ![Top](ref_zones/renders/ref_zones_top.png)
 
 ## Zones
@@ -24,7 +26,7 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 |---------------|----------------------------------------------------------------|
 | Outline       | 46 x 53 mm, 3.78 square inches                                 |
 | Board type    | OSH Park 2-layer service with 2 oz copper and 0.8 mm thickness |
-| Price         | $18.85 for three copies, from the invoice                |
+| Price         | $18.85 for three copies, from the invoice                      |
 | Stack         | Two boards, about 1.8 mm with copper and solder mask           |
 | Zone copper   | 22 x 15 mm                                                     |
 | Thermal slots | Two unplated drill slots, 22 x 2.5 mm, between the zones       |
