@@ -20,18 +20,20 @@ Nuflow is a solder reflow oven. It is a converted convection toaster oven, contr
 
 - A fan moves hot air around the board.
 - A metal baffle blocks direct infrared from the elements.
-- One thermocouple is fixed to a reference PCB, a piece of scrap that stays in the oven. A second one measures the air.
-- Each board design has a saved offset between the reference PCB and the real board.
+- Three small reference boards stay in the oven, with 2, 4 and 6 layers. Each has its own thermocouple. A fourth thermocouple measures the air.
+- The user picks the reference board that heats most like the real board.
+- Each board design has a saved offset between the chosen reference board and the real board.
 - The firmware controls the estimated board temperature and limits the air temperature.
 - A thermostat and a contactor can each cut heater power without the firmware.
 
 ## Documents
 
-| File                                               | Contents                                   |
-|----------------------------------------------------|--------------------------------------------|
-| [docs/parts.md](docs/parts.md)                     | Parts list and oven requirements           |
-| [docs/wiring-and-safety.md](docs/wiring-and-safety.md) | Mains wiring, pin map, safety and checks |
-| [docs/firmware.md](docs/firmware.md)               | Firmware structure, faults and profiles    |
+| File                                                   | Contents                                     |
+|--------------------------------------------------------|----------------------------------------------|
+| [docs/parts.md](docs/parts.md)                         | Parts list and oven requirements             |
+| [docs/wiring-and-safety.md](docs/wiring-and-safety.md) | Mains wiring, pin map, safety and checks     |
+| [docs/firmware.md](docs/firmware.md)                   | Firmware structure, faults and profiles      |
+| [pcb/README.md](pcb/README.md)                         | Circuit boards, their status and order files |
 
 ## Build order
 
@@ -50,3 +52,4 @@ Nuflow is a solder reflow oven. It is a converted convection toaster oven, contr
 - Read the display driver from the label on the module.
 - Confirm the control board version and pin map.
 - Design the watchdog circuit.
+- Decide how to make the reference boards heat differently. The calculated difference between them is about 5%.

@@ -16,26 +16,23 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 |-----------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------|-------------|
 | Solid state relay (SSR)                 | 2   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. One is a spare. DigiKey 4008-SSP1A125BDT-ND              | $24.97 each |
 | SSR heatsink                            | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical.                                        | $15-25      |
-| Thermocouple module                     | 1   | Adafruit 269: MAX31855K, type K. Power `Vin` from 3.3 V.                                                                                | $15-20      |
-| Reference and calibration thermocouples | 2   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. DigiKey 5425-XE-3586-001-ND | $15.17 each |
+| Thermocouple module                     | 1   | Adafruit 269: MAX31855K, type K. For tests before the reader is built. Power `Vin` from 3.3 V.                                          | $15-20      |
+| Reference and calibration thermocouples | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. DigiKey 5425-XE-3586-001-ND | $15.17 each |
 | Air thermocouple                        | 2   | Adafruit 270: type K, 24 AWG, glass braid, bare bead, 1 m, 500 °C. One is a spare.                                                      | $10 each    |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
 
-### Reference PCB setup
+### Reference boards and reader
 
-- Use a piece of scrap 1.6 mm PCB, about 50 x 50 mm, with copper on both sides and no parts.
-- Fix it to the rails beside the work area, inside the evenly heated zone. Real boards must not touch it.
-- Cut the plug off one XE-3586-001 and connect the wires to the control board's green terminal.
-- Attach the bead to a small, isolated copper pad with high-temperature epoxy rated for 300 °C or more. Do not use solder, because it melts during a run.
-- Tie the wire to the PCB so that a pull does not reach the bead.
-- Keep the bead and its pad away from grounded metal.
-- Keep the plug on the second XE-3586-001. It measures real boards during calibration, with a multimeter that has a type K socket.
+- The reference boards and their hardware are described in [pcb/ref_boards.md](../pcb/ref_boards.md).
+- The thermocouple reader and its parts list are in [pcb/tc_reader](../pcb/tc_reader/README.md).
+- Keep the plugs on all four XE-3586-001. Three fit the reader. The fourth measures real boards during calibration, with a multimeter that has a type K socket.
+- Fix the reference boards inside the evenly heated zone, beside the work area. Real boards must not touch them.
 
 ### Air thermocouple setup
 
 - Cut the heat shrink off the bead end. It is not suitable above 250 °C.
-- Hang the bead in the air stream at board height, 10-20 mm from the reference PCB.
+- Hang the bead in the air stream at board height, 10-20 mm from a reference board. Connect it to the control board's green terminal.
 - Keep the bead off all metal. The MAX31855 reports an error if the bead touches ground.
 - Warm the bead by hand and check that the reading rises. If it falls, swap the wires. Some units have the colors reversed.
 

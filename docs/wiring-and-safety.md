@@ -52,10 +52,12 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 
 | Pin        | Gaggiuino use       | Nuflow use                         |
 |------------|---------------------|------------------------------------|
-| PA5        | Thermocouple clock  | Clock, both thermocouple readers   |
-| PB4        | Thermocouple data   | Data, both thermocouple readers    |
-| PA6        | Thermocouple select | Select, reference PCB thermocouple |
-| PA8        | None listed         | Select, air thermocouple           |
+| PA5        | Thermocouple clock  | Clock, all thermocouple chips      |
+| PB4        | Thermocouple data   | Data, all thermocouple chips       |
+| PA6        | Thermocouple select | Select, air thermocouple (U2)      |
+| PA8        | None listed         | Select, reader `CS_2L`             |
+| PA9        | ESP serial transmit | Select, reader `CS_4L`             |
+| PA10       | ESP serial receive  | Select, reader `CS_6L`             |
 | PA15       | Boiler relay        | Heater SSR                         |
 | PB12       | Steam valve relay   | Watchdog pulse                     |
 | PB13       | Steam boiler relay  | Spare, for a second heater SSR     |
@@ -78,6 +80,8 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 - `PA15` probably drives the 2-pin connector beside `J8`. Find it before connecting the SSR.
 - `PA15` has a pull-up while the chip resets, so the SSR may turn on briefly. The contactor is open at that time. Measure this, and add a pull-down if it happens.
 - The display backlight connects to 3.3 V if the module allows it.
+- The reader runs on 3.3 V only. Its connector is wired in the order printed on the board.
+- Keep the reader outside the hot zone and out of the exhaust air.
 - Leave the `P` and `3` mains terminals empty. They are not rated for the heater.
 
 ## Construction rules
