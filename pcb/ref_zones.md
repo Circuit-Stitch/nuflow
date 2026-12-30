@@ -31,7 +31,6 @@ This board holds three type K beads. Each bead sits on a zone with a different a
 | Standoffs     | Four 3.2 mm unplated holes, 36.5 x 18.5 mm apart               |
 | Bead clamp    | One 2.4 mm plated hole in each zone, for an M2 screw           |
 
-- Zone 3 has bare gold-plated copper on the top. The other zones have solder mask over the copper.
 - The slots are in the drill file. The board outline is one closed shape.
 - Zones 1 and 2 have a 3 mm copper ring around the clamp hole on the bottom. The hole plating needs it.
 - Zone numbers match the channel numbers on the [thermocouple reader](tc_reader/README.md).
@@ -54,4 +53,4 @@ An order has three copies. Two make one reference and one is a spare.
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 pcb/tools/ref_zones_build.py
 ```
 
-The labels, logos and zone 3 mask opening were edited by hand in KiCad. The script does not contain those edits, so it stops unless you add `--discard-manual-edits`. The zip file for OSH Park is in `ref_zones/gerbers`. Select the 2 oz, 0.8 mm service when you order.
+The labels and logos were edited by hand in KiCad. The script does not contain those edits, so it stops unless you add `--discard-manual-edits`. The zip file for OSH Park is in `ref_zones/gerbers`. Select the 2 oz, 0.8 mm service when you order.

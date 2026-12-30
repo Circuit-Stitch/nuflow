@@ -2555,18 +2555,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(gr_rect
-		(start 113.97 118.02)
-		(end 134.97 132.02)
-		(radius 1.27)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Mask")
-		(uuid "b1bd5e8a-285a-43b2-863c-d6f6bc318c86")
-	)
 	(gr_poly
 		(pts
 			(xy 139.748496 128.028674) (xy 139.750476 128.028779) (xy 139.752448 128.028947) (xy 139.754411 128.02918)
