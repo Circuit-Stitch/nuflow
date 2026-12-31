@@ -2,7 +2,7 @@
 
 This board reads three thermocouples and sends the temperatures to the controller over SPI. It mounts outside the hot zone, near the cable exit.
 
-**Status:** laid out, not built or tested.
+**Status:** revision 1 ordered from OSH Park on 2026-12-30, one set of three. Parts for one board are ordered. Not built or tested. Use a new revision number for any later change.
 
 ![Top](renders/tc_reader_top.png)
 

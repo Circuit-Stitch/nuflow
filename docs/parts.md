@@ -4,32 +4,37 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 
 ## On hand or ordered
 
-| Part                                  | Qty       | Notes                                                                             |
-|---------------------------------------|-----------|-----------------------------------------------------------------------------------|
-| Gaggiuino control board               | About 10  | Has a 5 V, 2 A Mean Well IRM-10-5 supply and a MAX31855K thermocouple reader (U2) |
-| STM32F411CEU6 BlackPill               | 2 ordered | Check the chip marking and pin labels                                             |
-| Noritake CU40025SCPB-U5A display      | About 20  | 40 x 2 characters, vacuum fluorescent (VFD). Needs 5 V and 18 V                   |
-| VFD adapter v4                        | On hand   | Connects the display to I2C. Tested with a Pico 2                                 |
-| 18 V boost converter                  | On hand   | Makes the display's 18 V from 5 V. Used in the adapter test                       |
-| Adafruit I2C QT rotary encoder        | On hand   | Knob with push switch. Confirm the exact board                                    |
-| Omron Z-15GQ-B switch                 | 2         | Plunger switch, 15 A at 125 VAC. Both are used as the door switch                 |
-| 2.8" 240 x 320 SPI capacitive display | 1 ordered | Spare. Not used in the MVP                                                        |
-| Avantco CO-14 convection oven         | 1 ordered | 120 V, 1440 W, 12 A. Ordered 2026-12-30 for $294.96 with tax                      |
-| Kapton tape                           | On hand   | Holds the beads during profiling                                                  |
+The DigiKey parts and the `tc_reader` boards were ordered on 2026-12-30.
+
+| Part                                   | Qty           | Notes                                                                                                                                                                                    |
+|----------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Gaggiuino control board                | About 10      | Has a 5 V, 2 A Mean Well IRM-10-5 supply and a MAX31855K thermocouple reader (U2)                                                                                                        |
+| STM32F411CEU6 BlackPill                | 2 ordered     | Check the chip marking and pin labels                                                                                                                                                    |
+| Noritake CU40025SCPB-U5A display       | About 20      | 40 x 2 characters, vacuum fluorescent (VFD). Needs 5 V and 18 V                                                                                                                          |
+| VFD adapter v4                         | On hand       | Connects the display to I2C. Tested with a Pico 2                                                                                                                                        |
+| 18 V boost converter                   | On hand       | Makes the display's 18 V from 5 V. Used in the adapter test                                                                                                                              |
+| Adafruit I2C QT rotary encoder         | On hand       | Knob with push switch. Confirm the exact board                                                                                                                                           |
+| Omron Z-15GQ-B switch                  | 2             | Plunger switch, 15 A at 125 VAC. Both are used as the door switch                                                                                                                        |
+| 2.8" 240 x 320 SPI capacitive display  | 1 ordered     | Spare. Not used in the MVP                                                                                                                                                               |
+| Avantco CO-14 convection oven          | 1 shipped     | 120 V, 1440 W, 12 A. Ordered 2026-12-30 for $294.96 with tax                                                                                                                             |
+| Kapton tape                            | On hand       | Holds the beads during profiling                                                                                                                                                         |
+| Solid state relay (SSR)                | 1 ordered     | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND. $24.97                                                                       |
+| SSR heatsink                           | 1 ordered     | Schneider SSP1HP08, 60 mm deep. It may not fit under the chamber. Measure the oven, then choose this or the SSR plate. DigiKey 4008-SSP1HP08-ND. $13.36                                  |
+| Test reader board (not a thermocouple) | 1 ordered     | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND. $14.95                                                 |
+| Thermocouples                          | 4 ordered     | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND. $15.17 each |
+| Air thermocouple                       | 1 ordered     | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C. DigiKey 1528-2684-ND. $9.95                                                                        |
+| Thermocouple sockets                   | 1 ordered     | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND. $48.91                                                                                                      |
+| USB isolator                           | 1 ordered     | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side. DigiKey 1528-1784-ND. $34.95                        |
+| `tc_reader` circuit boards             | 3 ordered     | Revision 1, from OSH Park. $29.25                                                                                                                                                        |
+| `tc_reader` parts                      | 1 set ordered | Chips and sockets for one board. Spares of the small parts. The J1 crimp contacts are on hand                                                                                            |
 
 ## Buy now
 
-| Part                                   | Qty | Specification                                                                                                                                                                                                                                         | Estimate    |
-|----------------------------------------|-----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                                                                                            | $24.97      |
-| SSR plate                              | 1   | Aluminum, 150 x 210 x 6 mm, with two finned blocks, 135 x 50 x 25 mm. It mounts inside the oven body. See [enclosure/SPEC.md](../enclosure/SPEC.md). Buy it after the oven is measured. Do not buy the Schneider SSP1HP08 heatsink, which is too tall | Not priced  |
-| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                                                                                                      | $14.95      |
-| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND                                                                           | $15.17 each |
-| Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                                                                                                  | $10         |
-| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                                                                                           | $48.91      |
-| I2C level shifter                      | 1   | Bidirectional, 3.3 V to 5 V. Candidate: Adafruit 757                                                                                                                                                                                                  | $4          |
-| START and STOP buttons                 | 2   | Momentary, normally open, panel mount                                                                                                                                                                                                                 | Not priced  |
-| USB isolator                           | 1   | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side                                                                                                                   | $35         |
+| Part                   | Qty | Specification                                                                                                                                                                                                                | Estimate   |
+|------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| SSR plate              | 1   | Aluminum, 150 x 210 x 6 mm, with two finned blocks, 135 x 50 x 25 mm. It mounts inside the oven body. See [enclosure/SPEC.md](../enclosure/SPEC.md). Buy it after the oven is measured. The heatsink on order may replace it | Not priced |
+| I2C level shifter      | 1   | Bidirectional, 3.3 V to 5 V. Candidate: Adafruit 757                                                                                                                                                                         | $4         |
+| START and STOP buttons | 2   | Momentary, normally open, panel mount                                                                                                                                                                                        | Not priced |
 
 The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The plate is estimated at 54 °C at 15 A, or 78 °C with weak fans and a small air leak. The 70 °C thermostat would stop the run in the second case. Measure the plate during tuning.
 

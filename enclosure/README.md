@@ -6,14 +6,14 @@ This folder holds the 3D model of Nuflow: an Avantco CO-14 oven, a new front pan
 
 The mains wiring is not reviewed. See [wiring and safety](../docs/wiring-and-safety.md).
 
-## Do not buy these two parts
+## Parts that do not fit this layout
 
-Two earlier choices do not fit this layout. [docs/parts.md](../docs/parts.md) lists the replacements.
+Two earlier choices do not fit this layout. The layout uses an estimated free height of 67.4 under the chamber (`BAY_H`). The tray, heat shield and air gaps leave 46.8 of that. The real oven is not measured. [docs/parts.md](../docs/parts.md) lists the replacements.
 
-| Do not buy                      | Reason                                    | Use                                                                                |
-|---------------------------------|-------------------------------------------|------------------------------------------------------------------------------------|
-| SSR heatsink Schneider SSP1HP08 | It is 60 deep. The bay has 46.8 of height | `ssr_plate`: aluminum, 150 x 210 x 6, with two finned blocks, inside the oven body |
-| Contactor ABB DP30C2P-1         | It is 62 deep                             | Finder 66.82.8.120.4300, as a candidate. See [Open points](SPEC.md#open-points)    |
+| Part                            | Reason                                                                                 | Use                                                                                |
+|---------------------------------|----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| SSR heatsink Schneider SSP1HP08 | It is 60 deep. It is on order. Measure `BAY_H`, then check if it can replace the plate | `ssr_plate`: aluminum, 150 x 210 x 6, with two finned blocks, inside the oven body |
+| Contactor ABB DP30C2P-1         | It is 62 deep                                                                          | Finder 66.82.8.120.4300, as a candidate. See [Open points](SPEC.md#open-points)    |
 
 The electronics thermostat must also be an automatic-reset type, not the manual-reset Honeywell 2455RM. See [Electronics thermostat reset](SPEC.md#electronics-thermostat-reset).
 

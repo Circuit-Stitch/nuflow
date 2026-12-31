@@ -1,6 +1,6 @@
 # Circuit boards
 
-All boards are designed and pass the KiCad electrical and design rule checks. Revision 1 of `ref_zones` was ordered on 2026-12-30. No board is built or tested.
+All boards are designed and pass the KiCad electrical and design rule checks. Revision 1 of `ref_zones` and revision 1 of `tc_reader` were ordered on 2026-12-30. No board is built or tested.
 
 | Project                          | Layers | Size       | Job                                                                                         | OSH Park, three copies |
 |----------------------------------|--------|------------|---------------------------------------------------------------------------------------------|------------------------|
@@ -10,6 +10,6 @@ All boards are designed and pass the KiCad electrical and design rule checks. Re
 | [ref_4l](ref_boards.md)          | 4      | 30 x 30 mm | Earlier design, not used                                                                    | $13.95                 |
 | [ref_6l](ref_boards.md)          | 6      | 30 x 30 mm | Earlier design, not used                                                                    | $20.93                 |
 
-The `ref_zones` price is from the OSH Park invoice. The other prices are calculated from the listed rates of $5, $10 and $15 per square inch. `ref_zones` uses the 2 oz, 0.8 mm service at $5. Each project has a zip file for OSH Park in its `gerbers` folder.
+The `ref_zones` and `tc_reader` prices are from the OSH Park invoices. The other prices are calculated from the listed rates of $5, $10 and $15 per square inch. `ref_zones` uses the 2 oz, 0.8 mm service at $5. Each project has a zip file for OSH Park in its `gerbers` folder.
 
-Order `tc_reader` next. First, check that a thermocouple plug fits the socket.
+Before you solder the `tc_reader` sockets, check that a thermocouple plug fits one.
