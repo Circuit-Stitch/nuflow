@@ -1,0 +1,4114 @@
+{
+ "units": "mm",
+ "axes": "+X right, +Y rear, +Z up. The STL files are in position with the door closed",
+ "door": {
+  "point": [
+   0.0,
+   1.0,
+   95.5
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "open_deg": 90.0,
+  "about": "Turn the parts with moves_with_door by a positive angle about axis at point"
+ },
+ "ground_z": 0.0,
+ "display": {
+  "rows": [
+   "03 SMALL BOARD  REFLOW        PROD 03:42",
+   "AIR 238C  SET 245C  CHECK 237C  HEAT 78%"
+  ],
+  "x": -65.50000000000001,
+  "z": 50.3,
+  "glass_front_y": 4.524,
+  "char": [
+   2.672131147540984,
+   5.0
+  ],
+  "char_pitch": 4.110970996216898,
+  "row_pitch": 6.7,
+  "color": "#5CF2D6"
+ },
+ "matrix_note": "matrix places the asset in mm. It replaces the STL of the same part",
+ "parts": [
+  {
+   "name": "oven_skin",
+   "mesh": "body__oven_skin.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -237.501,
+     -0.0,
+     24.0
+    ],
+    [
+     237.503,
+     448.201,
+     375.001
+    ]
+   ]
+  },
+  {
+   "name": "oven_floor",
+   "mesh": "body__oven_floor.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -236.7,
+     -0.0,
+     23.998
+    ],
+    [
+     236.7,
+     448.202,
+     40.0
+    ]
+   ]
+  },
+  {
+   "name": "oven_front_frame",
+   "mesh": "body__oven_front_frame.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -236.701,
+     42.996,
+     77.999
+    ],
+    [
+     236.701,
+     43.804,
+     374.201
+    ]
+   ]
+  },
+  {
+   "name": "oven_lip",
+   "mesh": "body__oven_lip.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -237.501,
+     -0.001,
+     77.999
+    ],
+    [
+     237.501,
+     43.0,
+     93.001
+    ]
+   ]
+  },
+  {
+   "name": "oven_rear_panel",
+   "mesh": "body__oven_rear_panel.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": false,
+   "note": "The original panel, with new openings. Its vents and original holes are estimates from a photo",
+   "box": [
+    [
+     -225.506,
+     448.193,
+     26.994
+    ],
+    [
+     225.506,
+     449.007,
+     363.006
+    ]
+   ]
+  },
+  {
+   "name": "oven_rear_bumpers",
+   "mesh": "body__oven_rear_bumpers.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -109.503,
+     448.997,
+     29.0
+    ],
+    [
+     109.503,
+     495.0,
+     75.0
+    ]
+   ]
+  },
+  {
+   "name": "oven_screws",
+   "mesh": "body__oven_screws.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Heads only",
+   "box": [
+    [
+     -226.008,
+     -1.476,
+     31.239
+    ],
+    [
+     226.008,
+     451.164,
+     358.761
+    ]
+   ]
+  },
+  {
+   "name": "oven_feet",
+   "mesh": "body__oven_feet.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "rubber_black",
+   "look": "rubber_black",
+   "color": "#1C1C1D",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -209.53,
+     20.47,
+     -0.03
+    ],
+    [
+     209.53,
+     430.53,
+     24.03
+    ]
+   ]
+  },
+  {
+   "name": "oven_foot_bolts",
+   "mesh": "body__oven_foot_bolts.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Guess. The heads must be low, because the tray passes between them",
+   "box": [
+    [
+     -203.774,
+     26.226,
+     4.798
+    ],
+    [
+     203.774,
+     424.774,
+     27.39
+    ]
+   ]
+  },
+  {
+   "name": "panel_mount_screws",
+   "mesh": "body__panel_mount_screws.stl",
+   "group": "body",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Four M3 button head screws through the oven sides into the panel brackets",
+   "box": [
+    [
+     -239.054,
+     18.66,
+     36.536
+    ],
+    [
+     239.054,
+     24.388,
+     66.264
+    ]
+   ]
+  },
+  {
+   "name": "chamber_liner",
+   "mesh": "chamber__chamber_liner.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -178.804,
+     42.996,
+     117.196
+    ],
+    [
+     178.804,
+     335.004,
+     334.804
+    ]
+   ]
+  },
+  {
+   "name": "chamber_rear_wall",
+   "mesh": "chamber__chamber_rear_wall.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": false,
+   "note": "Grille pattern follows a photo",
+   "box": [
+    [
+     -178.804,
+     334.977,
+     117.196
+    ],
+    [
+     178.804,
+     335.823,
+     334.804
+    ]
+   ]
+  },
+  {
+   "name": "chamber_insulation",
+   "mesh": "chamber__chamber_insulation.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "insulation",
+   "look": "ceramic_fiber",
+   "color": "#EFEBE0",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -203.807,
+     43.793,
+     92.193
+    ],
+    [
+     203.807,
+     335.007,
+     359.807
+    ]
+   ]
+  },
+  {
+   "name": "chamber_screws",
+   "mesh": "chamber__chamber_screws.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Heads only",
+   "box": [
+    [
+     -78.714,
+     332.836,
+     147.286
+    ],
+    [
+     78.714,
+     335.011,
+     304.714
+    ]
+   ]
+  },
+  {
+   "name": "rack_guides",
+   "mesh": "chamber__rack_guides.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -178.012,
+     52.482,
+     162.967
+    ],
+    [
+     178.033,
+     321.533,
+     285.033
+    ]
+   ]
+  },
+  {
+   "name": "fan_housing",
+   "mesh": "chamber__fan_housing.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": false,
+   "note": "Guess. It closes the space around the fan and element",
+   "box": [
+    [
+     -100.024,
+     335.775,
+     125.976
+    ],
+    [
+     100.024,
+     372.024,
+     326.024
+    ]
+   ]
+  },
+  {
+   "name": "fan_wheel",
+   "mesh": "chamber__fan_wheel.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -65.0,
+     343.0,
+     160.975
+    ],
+    [
+     65.0,
+     368.025,
+     291.025
+    ]
+   ]
+  },
+  {
+   "name": "fan_motor",
+   "mesh": "chamber__fan_motor.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -50.006,
+     344.997,
+     190.973
+    ],
+    [
+     50.006,
+     417.027,
+     261.027
+    ]
+   ]
+  },
+  {
+   "name": "heating_element",
+   "mesh": "chamber__heating_element.stl",
+   "group": "chamber",
+   "kind": "oven",
+   "material": "element_sheath",
+   "look": "element_sheath",
+   "color": "#5B4A42",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -93.521,
+     345.473,
+     132.478
+    ],
+    [
+     93.523,
+     396.001,
+     319.52
+    ]
+   ]
+  },
+  {
+   "name": "door_shell",
+   "mesh": "door__door_shell.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": true,
+   "note": "",
+   "box": [
+    [
+     -237.543,
+     -0.043,
+     93.486
+    ],
+    [
+     237.514,
+     27.005,
+     375.043
+    ]
+   ]
+  },
+  {
+   "name": "door_window_border",
+   "mesh": "door__door_window_border.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": true,
+   "note": "",
+   "box": [
+    [
+     -184.014,
+     -2.014,
+     130.986
+    ],
+    [
+     184.014,
+     2.01,
+     321.014
+    ]
+   ]
+  },
+  {
+   "name": "door_glass_outer",
+   "mesh": "door__door_glass_outer.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "glass_clear",
+   "look": "glass_clear",
+   "color": "#CFE3E6",
+   "moves_with_door": true,
+   "note": "",
+   "box": [
+    [
+     -186.01,
+     1.99,
+     128.99
+    ],
+    [
+     186.01,
+     6.01,
+     323.01
+    ]
+   ]
+  },
+  {
+   "name": "door_glass_inner",
+   "mesh": "door__door_glass_inner.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "glass_clear",
+   "look": "glass_clear",
+   "color": "#CFE3E6",
+   "moves_with_door": true,
+   "note": "",
+   "box": [
+    [
+     -179.507,
+     22.193,
+     135.493
+    ],
+    [
+     179.507,
+     26.207,
+     316.507
+    ]
+   ]
+  },
+  {
+   "name": "door_glass_spacer",
+   "mesh": "door__door_glass_spacer.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "aluminized",
+   "look": "chamber_metal",
+   "color": "#A9ABA9",
+   "moves_with_door": true,
+   "note": "Channel between the panes. It hides the door's inside",
+   "box": [
+    [
+     -176.507,
+     5.993,
+     138.493
+    ],
+    [
+     176.507,
+     22.207,
+     313.507
+    ]
+   ]
+  },
+  {
+   "name": "door_gasket",
+   "mesh": "body__door_gasket.stl",
+   "group": "body",
+   "kind": "oven",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "On the body, as the open-door photo shows. It stays put when the door opens",
+   "box": [
+    [
+     -190.812,
+     26.988,
+     105.188
+    ],
+    [
+     190.812,
+     43.01,
+     346.812
+    ]
+   ]
+  },
+  {
+   "name": "door_handle",
+   "mesh": "door__door_handle.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "stainless_brushed",
+   "look": "stainless_brushed",
+   "color": "#C9CBCC",
+   "moves_with_door": true,
+   "note": "",
+   "box": [
+    [
+     -227.012,
+     -46.005,
+     326.488
+    ],
+    [
+     227.012,
+     0.012,
+     360.515
+    ]
+   ]
+  },
+  {
+   "name": "door_hinges",
+   "mesh": "door__door_hinges.stl",
+   "group": "door",
+   "kind": "oven",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": true,
+   "note": "Visible plates only. The real spring hinges are not modeled",
+   "box": [
+    [
+     -235.002,
+     -1.202,
+     95.998
+    ],
+    [
+     235.002,
+     0.002,
+     101.502
+    ]
+   ]
+  },
+  {
+   "name": "bay_tray",
+   "mesh": "bay__bay_tray.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Flush studs and clinch nuts. No powder coat under the SSR plate, at the ground stud, at the feet or on the lower face. Drill the holes for the boards, the terminal block and the ground bar after those parts are measured",
+   "box": [
+    [
+     -190.0,
+     18.0,
+     24.798
+    ],
+    [
+     190.0,
+     442.0,
+     26.326
+    ]
+   ],
+   "dxf": "dxf/bay_tray.dxf",
+   "flat_size": [
+    380.0,
+    424.0
+   ]
+  },
+  {
+   "name": "bay_divider",
+   "mesh": "bay__bay_divider.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Grounded at every foot stud. 120 VAC stays on its right and behind the cross wall",
+   "box": [
+    [
+     -72.476,
+     2.024,
+     26.322
+    ],
+    [
+     152.727,
+     440.0,
+     73.088
+    ]
+   ],
+   "dxf": "dxf/bay_divider.dxf",
+   "flat_size": [
+    636.91,
+    89.45
+   ]
+  },
+  {
+   "name": "shield_leg_1",
+   "mesh": "bay__shield_leg_1.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Holds one corner of the heat shield",
+   "box": [
+    [
+     -189.002,
+     49.998,
+     26.322
+    ],
+    [
+     -165.0,
+     80.002,
+     73.088
+    ]
+   ],
+   "dxf": "dxf/shield_leg_1.dxf",
+   "flat_size": [
+    30.0,
+    89.45
+   ]
+  },
+  {
+   "name": "shield_leg_2",
+   "mesh": "bay__shield_leg_2.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Holds one corner of the heat shield",
+   "box": [
+    [
+     -189.002,
+     269.998,
+     26.322
+    ],
+    [
+     -165.0,
+     300.002,
+     73.088
+    ]
+   ],
+   "dxf": "dxf/shield_leg_2.dxf",
+   "flat_size": [
+    30.0,
+    89.45
+   ]
+  },
+  {
+   "name": "shield_leg_3",
+   "mesh": "bay__shield_leg_3.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Holds one corner of the heat shield",
+   "box": [
+    [
+     165.0,
+     83.998,
+     26.322
+    ],
+    [
+     189.002,
+     114.002,
+     73.088
+    ]
+   ],
+   "dxf": "dxf/shield_leg_3.dxf",
+   "flat_size": [
+    30.0,
+    89.45
+   ]
+  },
+  {
+   "name": "shield_leg_4",
+   "mesh": "bay__shield_leg_4.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Holds one corner of the heat shield",
+   "box": [
+    [
+     165.0,
+     349.998,
+     26.322
+    ],
+    [
+     189.002,
+     380.002,
+     73.088
+    ]
+   ],
+   "dxf": "dxf/shield_leg_4.dxf",
+   "flat_size": [
+    30.0,
+    89.45
+   ]
+  },
+  {
+   "name": "heat_shield",
+   "mesh": "bay__heat_shield.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "ss304_20ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "Covers all the electronics, with an air gap above it. The rear notch passes the heater wires, fan wires and capillary",
+   "box": [
+    [
+     -204.001,
+     44.999,
+     64.0
+    ],
+    [
+     204.001,
+     443.001,
+     74.002
+    ]
+   ],
+   "dxf": "dxf/heat_shield.dxf",
+   "flat_size": [
+    424.82,
+    398.0
+   ]
+  },
+  {
+   "name": "exhaust_grille",
+   "mesh": "bay__exhaust_grille.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Inside the right skin, over a window cut in it. Ground it. Mask the powder coat at the ground screw",
+   "box": [
+    [
+     235.175,
+     190.0,
+     30.0
+    ],
+    [
+     236.701,
+     350.0,
+     74.0
+    ]
+   ],
+   "dxf": "dxf/exhaust_grille.dxf",
+   "flat_size": [
+    160.0,
+    44.0
+   ]
+  },
+  {
+   "name": "rear_adapter_mains",
+   "mesh": "bay__rear_adapter_mains.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Lies on the CO-14's rear panel. Ground it. Mask the powder coat at the ground screw",
+   "box": [
+    [
+     111.5,
+     448.992,
+     28.5
+    ],
+    [
+     213.0,
+     450.532,
+     81.0
+    ]
+   ],
+   "dxf": "dxf/rear_adapter_mains.dxf",
+   "flat_size": [
+    101.5,
+    52.5
+   ]
+  },
+  {
+   "name": "rear_adapter_lv",
+   "mesh": "bay__rear_adapter_lv.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Lies on the CO-14's rear panel. Ground it. Mask the powder coat at the ground screw. Covers the two original openings",
+   "box": [
+    [
+     -213.0,
+     448.999,
+     28.5
+    ],
+    [
+     -111.5,
+     450.525,
+     81.0
+    ]
+   ],
+   "dxf": "dxf/rear_adapter_lv.dxf",
+   "flat_size": [
+    101.5,
+    52.5
+   ]
+  },
+  {
+   "name": "bay_ledge_left",
+   "mesh": "bay__bay_ledge_left.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Riveted to the oven's side. Ground it. It closes the space beside the heat shield",
+   "box": [
+    [
+     -236.702,
+     43.798,
+     77.993
+    ],
+    [
+     -196.0,
+     446.902,
+     95.0
+    ]
+   ],
+   "dxf": "dxf/bay_ledge_left.dxf",
+   "flat_size": [
+    55.04,
+    403.1
+   ]
+  },
+  {
+   "name": "bay_ledge_right",
+   "mesh": "bay__bay_ledge_right.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Riveted to the oven's side. Ground it. It closes the space beside the heat shield",
+   "box": [
+    [
+     196.0,
+     43.798,
+     77.996
+    ],
+    [
+     236.702,
+     446.902,
+     95.0
+    ]
+   ],
+   "dxf": "dxf/bay_ledge_right.dxf",
+   "flat_size": [
+    55.04,
+    403.1
+   ]
+  },
+  {
+   "name": "bay_ledge_front",
+   "mesh": "bay__bay_ledge_front.stl",
+   "group": "bay",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Riveted to the side ledges, behind the oven's lip",
+   "box": [
+    [
+     -225.002,
+     43.798,
+     79.522
+    ],
+    [
+     225.002,
+     65.8,
+     89.524
+    ]
+   ],
+   "dxf": "dxf/bay_ledge_front.dxf",
+   "flat_size": [
+    450.0,
+    29.34
+   ]
+  },
+  {
+   "name": "tray_studs",
+   "mesh": "bay__tray_studs.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "PEM FH flush studs. The M5 stud is the main protective earth point",
+   "box": [
+    [
+     -178.741,
+     43.5,
+     24.798
+    ],
+    [
+     178.741,
+     427.5,
+     46.326
+    ]
+   ]
+  },
+  {
+   "name": "tray_screws",
+   "mesh": "bay__tray_screws.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "M4 button heads, 2.4 high, under the oven floor",
+   "box": [
+    [
+     -154.003,
+     57.997,
+     21.597
+    ],
+    [
+     181.003,
+     404.003,
+     28.825
+    ]
+   ]
+  },
+  {
+   "name": "tray_nuts",
+   "mesh": "bay__tray_nuts.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "M4 clinch nuts in the tray",
+   "box": [
+    [
+     -153.953,
+     58.047,
+     24.798
+    ],
+    [
+     180.953,
+     403.953,
+     28.327
+    ]
+   ]
+  },
+  {
+   "name": "heat_shield_screws",
+   "mesh": "bay__heat_shield_screws.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -178.703,
+     54.997,
+     65.999
+    ],
+    [
+     178.703,
+     394.003,
+     76.403
+    ]
+   ]
+  },
+  {
+   "name": "divider_screws",
+   "mesh": "bay__divider_screws.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "They hold the contactor, the relay's DIN rail and the fans to the divider",
+   "box": [
+    [
+     -72.403,
+     74.073,
+     28.497
+    ],
+    [
+     103.791,
+     328.041,
+     68.503
+    ]
+   ]
+  },
+  {
+   "name": "fan_guards",
+   "mesh": "bay__fan_guards.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "They keep mains wires out of the low-voltage side",
+   "box": [
+    [
+     -48.488,
+     218.498,
+     28.998
+    ],
+    [
+     -46.964,
+     327.502,
+     68.002
+    ]
+   ]
+  },
+  {
+   "name": "divider_trim",
+   "mesh": "bay__divider_trim.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "rubber_black",
+   "look": "rubber_black",
+   "color": "#1C1C1D",
+   "moves_with_door": false,
+   "note": "Closes the gap between the divider and the panel's top flange",
+   "box": [
+    [
+     150.2,
+     2.024,
+     69.086
+    ],
+    [
+     153.724,
+     44.5,
+     75.576
+    ]
+   ]
+  },
+  {
+   "name": "shield_notch_trim",
+   "mesh": "bay__shield_notch_trim.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     79.0,
+     421.0,
+     72.086
+    ],
+    [
+     109.0,
+     443.0,
+     75.0
+    ]
+   ]
+  },
+  {
+   "name": "shield_front_trim",
+   "mesh": "bay__shield_front_trim.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "Covers the bare edge above the emergency stop's wires",
+   "box": [
+    [
+     168.2,
+     44.2,
+     72.286
+    ],
+    [
+     195.5,
+     50.0,
+     74.8
+    ]
+   ]
+  },
+  {
+   "name": "bay_seals",
+   "mesh": "bay__bay_seals.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "Closed-cell silicone foam, rated 200 C. It keeps hot air out of the bay. Bond the ledge strips to the ledges and the others to the unit",
+   "box": [
+    [
+     -211.0,
+     1.523,
+     24.8
+    ],
+    [
+     211.0,
+     448.202,
+     80.0
+    ]
+   ]
+  },
+  {
+   "name": "ledge_rivets",
+   "mesh": "bay__ledge_rivets.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "1/8 inch blind rivets",
+   "box": [
+    [
+     -238.502,
+     53.598,
+     76.998
+    ],
+    [
+     238.502,
+     423.202,
+     93.702
+    ]
+   ]
+  },
+  {
+   "name": "ledge_grommets",
+   "mesh": "bay__ledge_grommets.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "Heat-rated. The plug for the thermocouple leads is split, because their connectors must pass the hole",
+   "box": [
+    [
+     -226.308,
+     120.471,
+     76.992
+    ],
+    [
+     226.505,
+     175.96,
+     80.532
+    ]
+   ]
+  },
+  {
+   "name": "bay_grommets",
+   "mesh": "bay__bay_grommets.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "In the divider",
+   "box": [
+    [
+     -51.005,
+     56.495,
+     37.495
+    ],
+    [
+     153.729,
+     193.505,
+     63.505
+    ]
+   ]
+  },
+  {
+   "name": "door_lead_grommets",
+   "mesh": "bay__door_lead_grommets.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "silicone_black",
+   "look": "silicone_black",
+   "color": "#1A1A1B",
+   "moves_with_door": false,
+   "note": "Heat-rated grommets in the oven's side and the switch barrier",
+   "box": [
+    [
+     235.695,
+     139.471,
+     280.145
+    ],
+    [
+     264.516,
+     152.481,
+     312.155
+    ]
+   ]
+  },
+  {
+   "name": "grille_rivets",
+   "mesh": "bay__grille_rivets.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Four 1/8 inch blind rivets",
+   "box": [
+    [
+     231.674,
+     192.798,
+     36.798
+    ],
+    [
+     238.502,
+     347.202,
+     67.202
+    ]
+   ]
+  },
+  {
+   "name": "adapter_screws",
+   "mesh": "bay__adapter_screws.stl",
+   "group": "bay",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "M3, into rivet nuts in the rear panel",
+   "box": [
+    [
+     -208.352,
+     439.998,
+     29.148
+    ],
+    [
+     208.352,
+     452.176,
+     79.852
+    ]
+   ]
+  },
+  {
+   "name": "front_panel",
+   "mesh": "panel__front_panel.stl",
+   "group": "panel",
+   "kind": "sheet_metal",
+   "material": "crs_16ga_cream",
+   "look": "cream_powder",
+   "color": "#E9E0C8",
+   "moves_with_door": false,
+   "note": "Fit the flush studs. Weld the four corner bars, fill the relief slits, and grind each corner to the outside radius of the bends. Then powder coat. Mask the ground stud's thread and the bare ring around it. Countersink the four corner holes on the front face: 90 degrees, 6.72 diameter after coating, for M3 ISO 10642 screws",
+   "box": [
+    [
+     -236.2,
+     -0.02,
+     25.3
+    ],
+    [
+     236.2,
+     15.0,
+     77.5
+    ]
+   ],
+   "dxf": "dxf/front_panel.dxf",
+   "flat_size": [
+    472.4,
+    76.89
+   ]
+  },
+  {
+   "name": "panel_mount_left",
+   "mesh": "panel__panel_mount_left.stl",
+   "group": "panel",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "M3 self-clinching nuts at four holes. The two at the panel are 5.0 from the edge. Countersink their mouths on the panel side: 90 degrees, 3.9 diameter",
+   "box": [
+    [
+     -236.702,
+     1.522,
+     27.3
+    ],
+    [
+     -215.2,
+     33.524,
+     75.5
+    ]
+   ],
+   "dxf": "dxf/panel_mount_left.dxf",
+   "flat_size": [
+    50.84,
+    48.2
+   ]
+  },
+  {
+   "name": "panel_mount_right",
+   "mesh": "panel__panel_mount_right.stl",
+   "group": "panel",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "M3 self-clinching nuts at four holes. The two at the panel are 5.0 from the edge. Countersink their mouths on the panel side: 90 degrees, 3.9 diameter",
+   "box": [
+    [
+     215.2,
+     1.522,
+     27.3
+    ],
+    [
+     236.702,
+     33.524,
+     75.5
+    ]
+   ],
+   "dxf": "dxf/panel_mount_right.dxf",
+   "flat_size": [
+    50.84,
+    48.2
+   ]
+  },
+  {
+   "name": "panel_screws",
+   "mesh": "panel__panel_screws.stl",
+   "group": "panel",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "M3 x 8 ISO 10642, 2 mm hex key. Level with the panel face",
+   "box": [
+    [
+     -231.115,
+     -0.002,
+     29.385
+    ],
+    [
+     231.115,
+     8.001,
+     73.415
+    ]
+   ]
+  },
+  {
+   "name": "panel_mount_nuts",
+   "mesh": "panel__panel_mount_nuts.stl",
+   "group": "panel",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "M3 clinch nuts. The four at the panel have a small countersink",
+   "box": [
+    [
+     -236.701,
+     1.517,
+     29.123
+    ],
+    [
+     236.701,
+     24.701,
+     73.677
+    ]
+   ]
+  },
+  {
+   "name": "panel_ground_stud",
+   "mesh": "panel__panel_ground_stud.stl",
+   "group": "panel",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Between the divider and the emergency stop, with room for a socket",
+   "box": [
+    [
+     159.659,
+     1.521,
+     47.597
+    ],
+    [
+     167.265,
+     12.001,
+     55.203
+    ]
+   ]
+  },
+  {
+   "name": "panel_relief_fill",
+   "mesh": "panel__panel_relief_fill.stl",
+   "group": "panel",
+   "kind": "bought",
+   "material": "crs_16ga_cream",
+   "look": "cream_powder",
+   "color": "#E9E0C8",
+   "moves_with_door": false,
+   "note": "Four 16 ga bars, 24 x 13.5, welded behind the corners, and the weld in the slits. Ground to the radius of the bends before the powder coat",
+   "box": [
+    [
+     -236.202,
+     -0.002,
+     25.298
+    ],
+    [
+     236.202,
+     15.0,
+     77.502
+    ]
+   ],
+   "drawn_in": "front_panel"
+  },
+  {
+   "name": "vfd_lens",
+   "mesh": "display__vfd_lens.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "lens_smoke",
+   "look": "lens_smoke",
+   "color": "#3A3D3F",
+   "moves_with_door": false,
+   "note": "Held by clear tape around the window",
+   "box": [
+    [
+     -157.501,
+     1.523,
+     37.299
+    ],
+    [
+     26.501,
+     3.525,
+     63.301
+    ]
+   ]
+  },
+  {
+   "name": "vfd_glass",
+   "mesh": "display__vfd_glass.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "glass_vfd",
+   "look": "glass_vfd",
+   "color": "#2C4246",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -160.501,
+     4.523,
+     30.417
+    ],
+    [
+     29.501,
+     12.525,
+     63.676
+    ]
+   ]
+  },
+  {
+   "name": "vfd_board",
+   "mesh": "display__vfd_board.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -171.5,
+     20.023,
+     28.2
+    ],
+    [
+     40.5,
+     21.625,
+     72.4
+    ]
+   ]
+  },
+  {
+   "name": "vfd_rear_parts",
+   "mesh": "display__vfd_rear_parts.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -165.003,
+     21.621,
+     30.66
+    ],
+    [
+     -10.5,
+     37.826,
+     60.903
+    ]
+   ]
+  },
+  {
+   "name": "vfd_slide_plate",
+   "mesh": "display__vfd_slide_plate.stl",
+   "group": "display",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Press an M3 flush stud into the round hole. Mask the slot area from powder coat",
+   "box": [
+    [
+     30.6,
+     1.523,
+     37.8
+    ],
+    [
+     43.6,
+     3.049,
+     64.8
+    ]
+   ],
+   "dxf": "dxf/vfd_slide_plate.dxf",
+   "flat_size": [
+    13.0,
+    27.0
+   ]
+  },
+  {
+   "name": "vfd_standoffs",
+   "mesh": "display__vfd_standoffs.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -171.102,
+     1.522,
+     40.798
+    ],
+    [
+     40.602,
+     26.625,
+     61.302
+    ]
+   ]
+  },
+  {
+   "name": "panel_stud_heads",
+   "mesh": "panel__panel_stud_heads.stl",
+   "group": "panel",
+   "kind": "bought",
+   "material": "crs_16ga_cream",
+   "look": "cream_powder",
+   "color": "#E9E0C8",
+   "moves_with_door": false,
+   "note": "Flush stud heads. Fill and sand over them before the powder coat",
+   "box": [
+    [
+     -169.676,
+     -0.001,
+     42.724
+    ],
+    [
+     165.521,
+     1.525,
+     59.876
+    ]
+   ],
+   "drawn_in": "front_panel"
+  },
+  {
+   "name": "vfd_pad",
+   "mesh": "display__vfd_pad.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "rubber_black",
+   "look": "rubber_black",
+   "color": "#1C1C1D",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -160.5,
+     1.524,
+     29.2
+    ],
+    [
+     14.5,
+     20.024,
+     34.2
+    ]
+   ]
+  },
+  {
+   "name": "vfd_adapter",
+   "mesh": "display__vfd_adapter.stl",
+   "group": "display",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "The CN1 header holds it",
+   "box": [
+    [
+     -124.841,
+     23.999,
+     27.894
+    ],
+    [
+     -96.814,
+     42.759,
+     55.221
+    ]
+   ]
+  },
+  {
+   "name": "encoder",
+   "mesh": "controls__encoder.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     44.498,
+     8.022,
+     34.598
+    ],
+    [
+     69.902,
+     12.554,
+     60.002
+    ]
+   ]
+  },
+  {
+   "name": "encoder_shaft",
+   "mesh": "controls__encoder_shaft.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     48.114,
+     -13.478,
+     38.214
+    ],
+    [
+     66.286,
+     8.024,
+     56.386
+    ]
+   ]
+  },
+  {
+   "name": "knob_grip",
+   "mesh": "controls__knob_grip.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     43.201,
+     -16.417,
+     33.301
+    ],
+    [
+     71.199,
+     -0.995,
+     61.299
+    ]
+   ]
+  },
+  {
+   "name": "knob_cap",
+   "mesh": "controls__knob_cap.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "aluminum",
+   "look": "aluminum",
+   "color": "#C4C7CA",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     46.438,
+     -17.012,
+     36.538
+    ],
+    [
+     67.962,
+     -14.992,
+     58.062
+    ]
+   ]
+  },
+  {
+   "name": "start_bezel",
+   "mesh": "controls__start_bezel.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     88.183,
+     -7.517,
+     38.283
+    ],
+    [
+     106.217,
+     30.0,
+     56.317
+    ]
+   ]
+  },
+  {
+   "name": "start_cap",
+   "mesh": "controls__start_cap.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "plastic_green",
+   "look": "plastic_green",
+   "color": "#138A3E",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     90.445,
+     -9.005,
+     40.545
+    ],
+    [
+     103.955,
+     -1.999,
+     54.055
+    ]
+   ]
+  },
+  {
+   "name": "stop_bezel",
+   "mesh": "controls__stop_bezel.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     120.183,
+     -7.517,
+     38.283
+    ],
+    [
+     138.217,
+     30.0,
+     56.317
+    ]
+   ]
+  },
+  {
+   "name": "stop_cap",
+   "mesh": "controls__stop_cap.stl",
+   "group": "controls",
+   "kind": "bought",
+   "material": "plastic_red",
+   "look": "plastic_red",
+   "color": "#C02A22",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     122.445,
+     -9.005,
+     40.548
+    ],
+    [
+     135.954,
+     -1.999,
+     54.055
+    ]
+   ]
+  },
+  {
+   "name": "estop_ring",
+   "mesh": "estop__estop_ring.stl",
+   "group": "estop",
+   "kind": "bought",
+   "material": "plastic_yellow",
+   "look": "plastic_yellow",
+   "color": "#F2B705",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     165.183,
+     -1.517,
+     27.383
+    ],
+    [
+     213.217,
+     0.017,
+     75.417
+    ]
+   ]
+  },
+  {
+   "name": "estop_head",
+   "mesh": "estop__estop_head.stl",
+   "group": "estop",
+   "kind": "bought",
+   "material": "plastic_red",
+   "look": "plastic_red",
+   "color": "#C02A22",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     174.134,
+     -39.55,
+     36.334
+    ],
+    [
+     204.266,
+     -17.934,
+     66.466
+    ]
+   ]
+  },
+  {
+   "name": "estop_neck",
+   "mesh": "estop__estop_neck.stl",
+   "group": "estop",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     174.69,
+     -18.009,
+     36.89
+    ],
+    [
+     203.71,
+     -1.49,
+     65.91
+    ]
+   ]
+  },
+  {
+   "name": "estop_body",
+   "mesh": "estop__estop_body.stl",
+   "group": "estop",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "The normally closed contacts carry 120 VAC",
+   "box": [
+    [
+     174.198,
+     -1.508,
+     28.149
+    ],
+    [
+     204.202,
+     43.002,
+     74.651
+    ]
+   ]
+  },
+  {
+   "name": "estop_liner",
+   "mesh": "estop__estop_liner.stl",
+   "group": "estop",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "Folded from 0.43 polypropylene sheet, UL 94 V-0. It keeps the 120 VAC terminals and wires off the foot bolt, the tray, the panel flanges and the heat shield. It slides over the contact blocks from the rear",
+   "box": [
+    [
+     173.75,
+     3.0,
+     27.7
+    ],
+    [
+     204.65,
+     53.0,
+     75.1
+    ]
+   ]
+  },
+  {
+   "name": "print_logo",
+   "mesh": "artwork__print_logo.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -209.018,
+     -0.05,
+     38.9
+    ],
+    [
+     -175.682,
+     0.0,
+     63.9
+    ]
+   ]
+  },
+  {
+   "name": "print_title",
+   "mesh": "artwork__print_title.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -151.5,
+     -0.052,
+     64.798
+    ],
+    [
+     -103.5,
+     0.002,
+     71.302
+    ]
+   ]
+  },
+  {
+   "name": "print_subtitle",
+   "mesh": "artwork__print_subtitle.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -96.5,
+     -0.054,
+     64.647
+    ],
+    [
+     -53.5,
+     0.004,
+     67.744
+    ]
+   ]
+  },
+  {
+   "name": "print_select",
+   "mesh": "artwork__print_select.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     50.45,
+     -0.053,
+     62.835
+    ],
+    [
+     63.95,
+     0.003,
+     65.354
+    ]
+   ]
+  },
+  {
+   "name": "print_start",
+   "mesh": "artwork__print_start.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     91.7,
+     -0.053,
+     62.835
+    ],
+    [
+     102.7,
+     0.003,
+     65.436
+    ]
+   ]
+  },
+  {
+   "name": "print_stop",
+   "mesh": "artwork__print_stop.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     124.7,
+     -0.053,
+     62.835
+    ],
+    [
+     133.701,
+     0.003,
+     65.354
+    ]
+   ]
+  },
+  {
+   "name": "print_lines",
+   "mesh": "artwork__print_lines.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -160.675,
+     -0.05,
+     33.3
+    ],
+    [
+     151.375,
+     0.0,
+     69.5
+    ]
+   ]
+  },
+  {
+   "name": "print_stripe_red",
+   "mesh": "artwork__print_stripe_red.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_red",
+   "look": "ink_red",
+   "color": "#B3372B",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -47.5,
+     -0.05,
+     72.0
+    ],
+    [
+     151.2,
+     0.0,
+     73.5
+    ]
+   ]
+  },
+  {
+   "name": "print_stripe_orange",
+   "mesh": "artwork__print_stripe_orange.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_orange",
+   "look": "ink_orange",
+   "color": "#E2662A",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -47.5,
+     -0.05,
+     69.9
+    ],
+    [
+     151.2,
+     0.0,
+     71.4
+    ]
+   ]
+  },
+  {
+   "name": "print_stripe_yellow",
+   "mesh": "artwork__print_stripe_yellow.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_yellow",
+   "look": "ink_yellow",
+   "color": "#DDA12B",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -47.5,
+     -0.05,
+     67.8
+    ],
+    [
+     151.2,
+     0.0,
+     69.3
+    ]
+   ]
+  },
+  {
+   "name": "print_estop",
+   "mesh": "artwork__print_estop.stl",
+   "group": "artwork",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     172.605,
+     -1.555,
+     30.097
+    ],
+    [
+     205.786,
+     -1.495,
+     72.781
+    ]
+   ]
+  },
+  {
+   "name": "ssr_plate",
+   "mesh": "electronics__ssr_plate.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "aluminum",
+   "look": "aluminum",
+   "color": "#C4C7CA",
+   "moves_with_door": false,
+   "note": "Aluminum, grounded through its studs. Thermal grease below it, on bare steel",
+   "box": [
+    [
+     12.0,
+     176.0,
+     26.322
+    ],
+    [
+     162.0,
+     386.0,
+     32.326
+    ]
+   ]
+  },
+  {
+   "name": "ssr",
+   "mesh": "electronics__ssr.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Schneider SSP1A125BDT with its thermal pad",
+   "box": [
+    [
+     57.773,
+     251.553,
+     32.322
+    ],
+    [
+     102.227,
+     310.447,
+     66.615
+    ]
+   ]
+  },
+  {
+   "name": "ssr_fins_front",
+   "mesh": "electronics__ssr_fins_front.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "aluminum",
+   "look": "aluminum",
+   "color": "#C4C7CA",
+   "moves_with_door": false,
+   "note": "Aluminum extrusion on the SSR plate, with thermal grease. No part chosen",
+   "box": [
+    [
+     20.0,
+     196.0,
+     32.323
+    ],
+    [
+     155.0,
+     246.0,
+     57.328
+    ]
+   ]
+  },
+  {
+   "name": "ssr_fins_rear",
+   "mesh": "electronics__ssr_fins_rear.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "aluminum",
+   "look": "aluminum",
+   "color": "#C4C7CA",
+   "moves_with_door": false,
+   "note": "Aluminum extrusion on the SSR plate, with thermal grease. No part chosen",
+   "box": [
+    [
+     20.0,
+     316.0,
+     32.323
+    ],
+    [
+     155.0,
+     366.0,
+     57.328
+    ]
+   ]
+  },
+  {
+   "name": "thermostat_70c",
+   "mesh": "electronics__thermostat_70c.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Normally closed, opens at 70 C, closes at about 55 C. Automatic reset. The firmware latches the fault",
+   "box": [
+    [
+     111.994,
+     265.497,
+     32.318
+    ],
+    [
+     128.006,
+     296.503,
+     44.324
+    ]
+   ]
+  },
+  {
+   "name": "ssr_plate_screws",
+   "mesh": "electronics__ssr_plate_screws.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Into tapped holes in the SSR plate",
+   "box": [
+    [
+     45.997,
+     216.997,
+     26.823
+    ],
+    [
+     129.003,
+     345.003,
+     40.727
+    ]
+   ]
+  },
+  {
+   "name": "contactor",
+   "mesh": "electronics__contactor.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "Finder 66.82.8.120.4300: two NO poles, 30 A, AgSnO2 contacts, 120 VAC coil. Its flange is on the divider",
+   "box": [
+    [
+     35.75,
+     77.998,
+     32.949
+    ],
+    [
+     104.25,
+     118.8,
+     66.451
+    ]
+   ]
+  },
+  {
+   "name": "contactor_sense",
+   "mesh": "electronics__contactor_sense.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "Placeholder. Turns 120 VAC from the contactor's second pole into an isolated signal. Not designed",
+   "box": [
+    [
+     125.0,
+     118.0,
+     26.324
+    ],
+    [
+     155.0,
+     142.0,
+     46.324
+    ]
+   ]
+  },
+  {
+   "name": "din_rail",
+   "mesh": "electronics__din_rail.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "36 long, upright. The relay needs an end stop",
+   "box": [
+    [
+     -48.478,
+     110.0,
+     34.0
+    ],
+    [
+     -40.976,
+     145.0,
+     70.0
+    ]
+   ]
+  },
+  {
+   "name": "safety_relay",
+   "mesh": "electronics__safety_relay.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "On its side, on a DIN rail on the divider. Its 5 V coil wires pass the divider grommet",
+   "box": [
+    [
+     -40.976,
+     88.0,
+     44.25
+    ],
+    [
+     24.025,
+     167.0,
+     59.75
+    ]
+   ]
+  },
+  {
+   "name": "ground_bar",
+   "mesh": "electronics__ground_bar.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     170.999,
+     122.0,
+     26.324
+    ],
+    [
+     183.001,
+     192.0,
+     42.329
+    ]
+   ]
+  },
+  {
+   "name": "mains_terminal_block",
+   "mesh": "electronics__mains_terminal_block.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Six ways, 15 A or more. No part chosen",
+   "box": [
+    [
+     35.0,
+     145.0,
+     26.324
+    ],
+    [
+     125.0,
+     169.0,
+     48.324
+    ]
+   ]
+  },
+  {
+   "name": "bay_fan_1",
+   "mesh": "electronics__bay_fan_1.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Noctua NF-A4x20 5V. It runs from the control board's 5 V supply, so it keeps running after a trip",
+   "box": [
+    [
+     -70.013,
+     217.998,
+     28.498
+    ],
+    [
+     -49.98,
+     258.002,
+     68.502
+    ]
+   ]
+  },
+  {
+   "name": "bay_fan_2",
+   "mesh": "electronics__bay_fan_2.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Noctua NF-A4x20 5V. It runs from the control board's 5 V supply, so it keeps running after a trip",
+   "box": [
+    [
+     -70.013,
+     287.998,
+     28.498
+    ],
+    [
+     -49.98,
+     328.002,
+     68.502
+    ]
+   ]
+  },
+  {
+   "name": "control_lead_lv",
+   "mesh": "electronics__control_lead_lv.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "cable_black",
+   "look": "cable_black",
+   "color": "#19191A",
+   "moves_with_door": false,
+   "note": "Low-voltage wires on the mains side, in a second sleeve rated 600 V and 200 C. Tie them away from every mains terminal",
+   "box": [
+    [
+     -62.003,
+     142.498,
+     37.715
+    ],
+    [
+     142.609,
+     250.557,
+     66.009
+    ]
+   ]
+  },
+  {
+   "name": "control_board",
+   "mesh": "electronics__control_board.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "On 10 mm standoffs. The rear end carries 120 VAC, inside a closed cover",
+   "box": [
+    [
+     -114.5,
+     82.0,
+     36.323
+    ],
+    [
+     -69.5,
+     182.0,
+     59.424
+    ]
+   ],
+   "asset": "vendor/gaggiaboard_v3.stl",
+   "matrix": [
+    [
+     -1,
+     0,
+     0,
+     -69.5
+    ],
+    [
+     0,
+     -1,
+     0,
+     182.0
+    ],
+    [
+     0,
+     0,
+     1,
+     36.324
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "control_board_cover",
+   "mesh": "electronics__control_board_cover.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Closed insulating cover over the 120 VAC end. Flame-rated plastic. The front has a slot for the board only",
+   "box": [
+    [
+     -118.5,
+     135.65,
+     26.324
+    ],
+    [
+     -65.497,
+     186.0,
+     64.424
+    ]
+   ]
+  },
+  {
+   "name": "control_board_insulator",
+   "mesh": "electronics__control_board_insulator.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "Insulating sheet on the tray under the 120 VAC end",
+   "box": [
+    [
+     -116.3,
+     136.65,
+     26.322
+    ],
+    [
+     -67.7,
+     183.8,
+     26.826
+    ]
+   ]
+  },
+  {
+   "name": "control_board_standoffs_mains",
+   "mesh": "electronics__control_board_standoffs_mains.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_white",
+   "look": "plastic_white",
+   "color": "#E6E5DF",
+   "moves_with_door": false,
+   "note": "Two nylon posts under the 120 VAC end. Do not use metal here",
+   "box": [
+    [
+     -112.252,
+     174.248,
+     26.322
+    ],
+    [
+     -71.748,
+     179.752,
+     36.326
+    ]
+   ]
+  },
+  {
+   "name": "board_mains_sleeve",
+   "mesh": "electronics__board_mains_sleeve.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "cable_black",
+   "look": "cable_black",
+   "color": "#19191A",
+   "moves_with_door": false,
+   "note": "Holds the 120 VAC supply wires from the mains side to inside the cover. Fill its ends with silicone, so that no air passes",
+   "box": [
+    [
+     -73.503,
+     166.997,
+     39.997
+    ],
+    [
+     -38.473,
+     177.003,
+     50.003
+    ]
+   ]
+  },
+  {
+   "name": "tc_reader",
+   "mesh": "electronics__tc_reader.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "On 24 mm standoffs. The plugs enter through the rear panel",
+   "box": [
+    [
+     -188.001,
+     389.999,
+     47.634
+    ],
+    [
+     -113.999,
+     441.5,
+     58.634
+    ]
+   ]
+  },
+  {
+   "name": "usb_isolator",
+   "mesh": "electronics__usb_isolator.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "A short cable joins it to usb_jack",
+   "box": [
+    [
+     -108.24,
+     336.0,
+     34.323
+    ],
+    [
+     -77.76,
+     388.0,
+     44.324
+    ]
+   ]
+  },
+  {
+   "name": "level_shifter",
+   "mesh": "electronics__level_shifter.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -162.62,
+     201.775,
+     32.324
+    ],
+    [
+     -147.38,
+     222.225,
+     44.324
+    ]
+   ]
+  },
+  {
+   "name": "boost_converter",
+   "mesh": "electronics__boost_converter.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "Away from the thermocouple wires",
+   "box": [
+    [
+     -177.5,
+     169.5,
+     32.324
+    ],
+    [
+     -132.5,
+     190.5,
+     46.327
+    ]
+   ]
+  },
+  {
+   "name": "watchdog_board",
+   "mesh": "electronics__watchdog_board.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "Placeholder. The watchdog circuit is not designed, so the size is a guess",
+   "box": [
+    [
+     -180.0,
+     87.0,
+     36.323
+    ],
+    [
+     -130.0,
+     157.0,
+     48.926
+    ]
+   ]
+  },
+  {
+   "name": "board_standoffs",
+   "mesh": "electronics__board_standoffs.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "The control board has one hole. Its other three posts are only supports",
+   "box": [
+    [
+     -187.002,
+     84.248,
+     26.322
+    ],
+    [
+     -71.748,
+     440.002,
+     50.326
+    ]
+   ]
+  },
+  {
+   "name": "board_pads",
+   "mesh": "electronics__board_pads.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "rubber_black",
+   "look": "rubber_black",
+   "color": "#1C1C1D",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -175.5,
+     171.5,
+     26.324
+    ],
+    [
+     -134.5,
+     220.225,
+     32.324
+    ]
+   ]
+  },
+  {
+   "name": "cord_strain_relief",
+   "mesh": "electronics__cord_strain_relief.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     181.607,
+     429.892,
+     42.107
+    ],
+    [
+     207.393,
+     457.567,
+     67.893
+    ]
+   ]
+  },
+  {
+   "name": "power_cord",
+   "mesh": "electronics__power_cord.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "cable_black",
+   "look": "cable_black",
+   "color": "#19191A",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     189.779,
+     421.897,
+     -0.021
+    ],
+    [
+     199.221,
+     580.527,
+     59.721
+    ]
+   ]
+  },
+  {
+   "name": "main_switch",
+   "mesh": "electronics__main_switch.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     154.999,
+     414.0,
+     38.999
+    ],
+    [
+     180.001,
+     455.524,
+     71.001
+    ]
+   ]
+  },
+  {
+   "name": "main_breaker",
+   "mesh": "electronics__main_breaker.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     118.034,
+     421.0,
+     37.534
+    ],
+    [
+     152.966,
+     461.526,
+     72.466
+    ]
+   ]
+  },
+  {
+   "name": "fuse_control",
+   "mesh": "electronics__fuse_control.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -42.006,
+     410.2,
+     46.994
+    ],
+    [
+     -25.994,
+     454.005,
+     63.006
+    ]
+   ]
+  },
+  {
+   "name": "fuse_fan",
+   "mesh": "electronics__fuse_fan.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -20.006,
+     410.2,
+     46.994
+    ],
+    [
+     -3.994,
+     454.005,
+     63.006
+    ]
+   ]
+  },
+  {
+   "name": "high_limit_thermostat",
+   "mesh": "electronics__high_limit_thermostat.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Manual reset. The Selco CAP-MR is a candidate, not a chosen part",
+   "box": [
+    [
+     2.999,
+     401.8,
+     37.999
+    ],
+    [
+     53.001,
+     461.004,
+     72.001
+    ]
+   ]
+  },
+  {
+   "name": "usb_jack",
+   "mesh": "electronics__usb_jack.stl",
+   "group": "electronics",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "Panel socket on a short cable to the isolator. No part chosen",
+   "box": [
+    [
+     -209.001,
+     436.999,
+     46.999
+    ],
+    [
+     -196.999,
+     451.525,
+     63.001
+    ]
+   ]
+  },
+  {
+   "name": "baffle",
+   "mesh": "chamber__baffle.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "Blocks direct infrared. Air enters at the center and leaves at the edges",
+   "box": [
+    [
+     -145.002,
+     290.0,
+     137.998
+    ],
+    [
+     145.002,
+     300.025,
+     314.002
+    ]
+   ],
+   "dxf": "dxf/baffle.dxf",
+   "flat_size": [
+    290.0,
+    190.7
+   ]
+  },
+  {
+   "name": "baffle_shield",
+   "mesh": "chamber__baffle_shield.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -100.0,
+     271.95,
+     151.0
+    ],
+    [
+     100.0,
+     273.478,
+     301.0
+    ]
+   ],
+   "dxf": "dxf/baffle_shield.dxf",
+   "flat_size": [
+    200.0,
+    150.0
+   ]
+  },
+  {
+   "name": "baffle_collar",
+   "mesh": "chamber__baffle_collar.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Weld to the rear face of the baffle",
+   "box": [
+    [
+     -50.025,
+     299.975,
+     175.975
+    ],
+    [
+     50.025,
+     332.025,
+     276.025
+    ]
+   ]
+  },
+  {
+   "name": "baffle_standoffs",
+   "mesh": "chamber__baffle_standoffs.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -134.041,
+     269.549,
+     155.997
+    ],
+    [
+     134.041,
+     340.801,
+     296.003
+    ]
+   ]
+  },
+  {
+   "name": "crossbar_front",
+   "mesh": "chamber__crossbar_front.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -170.002,
+     61.95,
+     174.0
+    ],
+    [
+     170.002,
+     91.954,
+     187.002
+    ]
+   ],
+   "dxf": "dxf/crossbar_front.dxf",
+   "flat_size": [
+    340.0,
+    50.7
+   ]
+  },
+  {
+   "name": "crossbar_rear",
+   "mesh": "chamber__crossbar_rear.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -170.002,
+     221.95,
+     174.0
+    ],
+    [
+     170.002,
+     251.954,
+     187.002
+    ]
+   ],
+   "dxf": "dxf/crossbar_rear.dxf",
+   "flat_size": [
+    340.0,
+    50.7
+   ]
+  },
+  {
+   "name": "board_rail_left",
+   "mesh": "chamber__board_rail_left.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -103.4,
+     54.45,
+     186.998
+    ],
+    [
+     -78.924,
+     259.454,
+     211.002
+    ]
+   ],
+   "dxf": "dxf/board_rail_left.dxf",
+   "flat_size": [
+    205.0,
+    44.7
+   ]
+  },
+  {
+   "name": "board_rail_right",
+   "mesh": "chamber__board_rail_right.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     78.924,
+     54.45,
+     186.998
+    ],
+    [
+     103.4,
+     259.454,
+     211.002
+    ]
+   ],
+   "dxf": "dxf/board_rail_right.dxf",
+   "flat_size": [
+    205.0,
+    44.7
+   ]
+  },
+  {
+   "name": "board_stop_1",
+   "mesh": "chamber__board_stop_1.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -88.449,
+     116.952,
+     192.5
+    ],
+    [
+     -86.923,
+     126.952,
+     215.0
+    ]
+   ],
+   "dxf": "dxf/board_stop_1.dxf",
+   "flat_size": [
+    10.0,
+    22.5
+   ]
+  },
+  {
+   "name": "board_stop_2",
+   "mesh": "chamber__board_stop_2.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -88.449,
+     186.952,
+     192.5
+    ],
+    [
+     -86.923,
+     196.952,
+     215.0
+    ]
+   ],
+   "dxf": "dxf/board_stop_2.dxf",
+   "flat_size": [
+    10.0,
+    22.5
+   ]
+  },
+  {
+   "name": "board_stop_3",
+   "mesh": "chamber__board_stop_3.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     86.923,
+     116.952,
+     192.5
+    ],
+    [
+     88.449,
+     126.952,
+     215.0
+    ]
+   ],
+   "dxf": "dxf/board_stop_3.dxf",
+   "flat_size": [
+    10.0,
+    22.5
+   ]
+  },
+  {
+   "name": "board_stop_4",
+   "mesh": "chamber__board_stop_4.stl",
+   "group": "chamber",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     86.923,
+     186.952,
+     192.5
+    ],
+    [
+     88.449,
+     196.952,
+     215.0
+    ]
+   ],
+   "dxf": "dxf/board_stop_4.dxf",
+   "flat_size": [
+    10.0,
+    22.5
+   ]
+  },
+  {
+   "name": "rail_screws",
+   "mesh": "chamber__rail_screws.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Four M4 rail screws and four M3 stop screws. The nut plates cannot turn between the crossbar legs",
+   "box": [
+    [
+     -103.7,
+     65.452,
+     180.475
+    ],
+    [
+     103.7,
+     248.452,
+     201.852
+    ]
+   ]
+  },
+  {
+   "name": "frame_collars",
+   "mesh": "chamber__frame_collars.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Stainless shaft collars on the lowest guide wires. They stop the frame from sliding toward the door",
+   "box": [
+    [
+     -173.503,
+     216.449,
+     169.497
+    ],
+    [
+     173.503,
+     257.455,
+     179.503
+    ]
+   ]
+  },
+  {
+   "name": "sample_board",
+   "mesh": "chamber__sample_board.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "pcb_green",
+   "look": "pcb_green",
+   "color": "#1E5B3A",
+   "moves_with_door": false,
+   "note": "Generic board. It is not a real design",
+   "box": [
+    [
+     -85.0,
+     106.952,
+     211.0
+    ],
+    [
+     85.0,
+     206.952,
+     216.6
+    ]
+   ]
+  },
+  {
+   "name": "air_thermocouple",
+   "mesh": "chamber__air_thermocouple.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "fiberglass",
+   "look": "fiberglass",
+   "color": "#D8D2BE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -217.405,
+     155.947,
+     45.395
+    ],
+    [
+     -149.246,
+     245.405,
+     212.005
+    ]
+   ]
+  },
+  {
+   "name": "check_thermocouple",
+   "mesh": "chamber__check_thermocouple.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "fiberglass",
+   "look": "fiberglass",
+   "color": "#D8D2BE",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -214.205,
+     164.847,
+     48.595
+    ],
+    [
+     -149.246,
+     248.605,
+     212.005
+    ]
+   ]
+  },
+  {
+   "name": "thermocouple_clip",
+   "mesh": "chamber__thermocouple_clip.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     -178.001,
+     159.452,
+     189.0
+    ],
+    [
+     -168.0,
+     169.452,
+     213.0
+    ]
+   ]
+  },
+  {
+   "name": "high_limit_bulb",
+   "mesh": "chamber__high_limit_bulb.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Behind the baffle, ahead of the element. The clips hold it off the wall",
+   "box": [
+    [
+     -38.002,
+     319.398,
+     302.398
+    ],
+    [
+     38.002,
+     335.001,
+     318.0
+    ]
+   ]
+  },
+  {
+   "name": "clip_rivets",
+   "mesh": "chamber__clip_rivets.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Three 1/8 inch 304 blind rivets. Two hold the bulb clips and one holds the thermocouple clip",
+   "box": [
+    [
+     -182.302,
+     161.25,
+     192.798
+    ],
+    [
+     28.282,
+     339.302,
+     316.202
+    ]
+   ]
+  },
+  {
+   "name": "high_limit_capillary",
+   "mesh": "chamber__high_limit_capillary.stl",
+   "group": "chamber",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "Coil the slack behind the chamber, so the rear panel can come away. Do not kink it",
+   "box": [
+    [
+     37.999,
+     322.239,
+     54.239
+    ],
+    [
+     140.761,
+     433.761,
+     306.761
+    ]
+   ]
+  },
+  {
+   "name": "door_striker",
+   "mesh": "door_switch__door_striker.stl",
+   "group": "door_switch",
+   "kind": "sheet_metal",
+   "material": "ss304_16ga",
+   "look": "stainless_2b",
+   "color": "#B9BCBE",
+   "moves_with_door": true,
+   "note": "Moves with the door. The leg covers the door gap beside the switches and carries the wing behind it",
+   "box": [
+    [
+     238.998,
+     5.0,
+     274.948
+    ],
+    [
+     287.249,
+     87.002,
+     304.852
+    ]
+   ],
+   "dxf": "dxf/door_striker.dxf",
+   "flat_size": [
+    127.6,
+    29.9
+   ]
+  },
+  {
+   "name": "door_striker_washers",
+   "mesh": "door_switch__door_striker_washers.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": true,
+   "note": "They keep the striker off the side of the body",
+   "box": [
+    [
+     237.497,
+     10.147,
+     277.447
+    ],
+    [
+     239.003,
+     19.153,
+     302.353
+    ]
+   ]
+  },
+  {
+   "name": "door_striker_screws",
+   "mesh": "door_switch__door_striker_screws.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": true,
+   "note": "M4, into rivet nuts between the door's vent slots",
+   "box": [
+    [
+     227.498,
+     10.647,
+     277.947
+    ],
+    [
+     242.927,
+     18.653,
+     301.853
+    ]
+   ]
+  },
+  {
+   "name": "door_switch_bracket",
+   "mesh": "door_switch__door_switch_bracket.stl",
+   "group": "door_switch",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Ground this bracket",
+   "box": [
+    [
+     237.498,
+     97.796,
+     243.222
+    ],
+    [
+     290.498,
+     149.8,
+     312.376
+    ]
+   ],
+   "dxf": "dxf/door_switch_bracket.dxf",
+   "flat_size": [
+    102.34,
+    69.15
+   ]
+  },
+  {
+   "name": "door_switch_barrier",
+   "mesh": "door_switch__door_switch_barrier.stl",
+   "group": "door_switch",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Grounded through the bracket",
+   "box": [
+    [
+     261.984,
+     99.322,
+     243.222
+    ],
+    [
+     279.987,
+     155.276,
+     312.376
+    ]
+   ],
+   "dxf": "dxf/door_switch_barrier.dxf",
+   "flat_size": [
+    71.29,
+    69.15
+   ]
+  },
+  {
+   "name": "door_switch_cover",
+   "mesh": "door_switch__door_switch_cover.stl",
+   "group": "door_switch",
+   "kind": "sheet_metal",
+   "material": "crs_16ga",
+   "look": "black_powder",
+   "color": "#17181A",
+   "moves_with_door": false,
+   "note": "Covers the 120 VAC terminals. Two ears screw to the oven side",
+   "box": [
+    [
+     237.498,
+     99.322,
+     222.724
+    ],
+    [
+     290.5,
+     157.802,
+     332.876
+    ]
+   ],
+   "dxf": "dxf/door_switch_cover.dxf",
+   "flat_size": [
+    208.57,
+    108.32
+   ]
+  },
+  {
+   "name": "door_switch_mains",
+   "mesh": "door_switch__door_switch_mains.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Omron Z-15GQ-B, mains, contactor coil",
+   "box": [
+    [
+     241.523,
+     106.294,
+     255.199
+    ],
+    [
+     258.975,
+     131.801,
+     304.401
+    ]
+   ]
+  },
+  {
+   "name": "door_switch_lv",
+   "mesh": "door_switch__door_switch_lv.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "plastic_black",
+   "look": "plastic_black",
+   "color": "#202123",
+   "moves_with_door": false,
+   "note": "Omron Z-15GQ-B, low voltage, PC14",
+   "box": [
+    [
+     266.523,
+     106.294,
+     255.199
+    ],
+    [
+     283.975,
+     131.801,
+     304.401
+    ]
+   ]
+  },
+  {
+   "name": "door_switch_metal",
+   "mesh": "door_switch__door_switch_metal.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "",
+   "box": [
+    [
+     241.242,
+     86.991,
+     258.586
+    ],
+    [
+     284.256,
+     135.802,
+     301.014
+    ]
+   ]
+  },
+  {
+   "name": "door_switch_screws",
+   "mesh": "door_switch__door_switch_screws.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "zinc_steel",
+   "look": "zinc",
+   "color": "#B4B8BC",
+   "moves_with_door": false,
+   "note": "The screws in the oven side go into M4 rivet nuts",
+   "box": [
+    [
+     227.498,
+     95.397,
+     225.721
+    ],
+    [
+     278.428,
+     146.803,
+     329.879
+    ]
+   ]
+  },
+  {
+   "name": "door_stops",
+   "mesh": "door_switch__door_stops.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "They stop the door before the plungers run out of travel",
+   "box": [
+    [
+     -229.504,
+     26.996,
+     346.996
+    ],
+    [
+     229.504,
+     43.004,
+     359.004
+    ]
+   ]
+  },
+  {
+   "name": "door_stop_screws",
+   "mesh": "door_switch__door_stop_screws.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": false,
+   "note": "M4, into rivet nuts in the body front. The heads sit below the stop faces",
+   "box": [
+    [
+     -227.503,
+     28.597,
+     348.997
+    ],
+    [
+     227.503,
+     53.002,
+     357.003
+    ]
+   ]
+  },
+  {
+   "name": "door_lead_mains",
+   "mesh": "door_switch__door_lead_mains.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "cable_black",
+   "look": "cable_black",
+   "color": "#19191A",
+   "moves_with_door": false,
+   "note": "Heat-rated sleeve. It ends at a plug in the bay",
+   "box": [
+    [
+     183.997,
+     141.965,
+     51.989
+    ],
+    [
+     250.252,
+     167.987,
+     309.661
+    ]
+   ]
+  },
+  {
+   "name": "door_lead_lv",
+   "mesh": "door_switch__door_lead_lv.stl",
+   "group": "door_switch",
+   "kind": "bought",
+   "material": "cable_black",
+   "look": "cable_black",
+   "color": "#19191A",
+   "moves_with_door": false,
+   "note": "Heat-rated sleeve. It ends at a plug in the bay. Low-voltage wires on the mains side, in a second sleeve rated 600 V and 200 C. It crosses behind the emergency stop",
+   "box": [
+    [
+     119.197,
+     58.989,
+     39.989
+    ],
+    [
+     275.252,
+     149.987,
+     290.661
+    ]
+   ]
+  },
+  {
+   "name": "door_plate",
+   "mesh": "door__door_plate.stl",
+   "group": "door",
+   "kind": "sheet_metal",
+   "material": "ss304_20ga_yellow",
+   "look": "yellow_enamel",
+   "color": "#F5C400",
+   "moves_with_door": true,
+   "note": "Baked enamel and engraving, rated above the oven's highest setting. No vinyl",
+   "box": [
+    [
+     -64.002,
+     -0.916,
+     98.248
+    ],
+    [
+     64.002,
+     0.002,
+     126.252
+    ]
+   ],
+   "dxf": "dxf/door_plate.dxf",
+   "flat_size": [
+    128.0,
+    28.0
+   ]
+  },
+  {
+   "name": "door_plate_rivets",
+   "mesh": "door__door_plate_rivets.stl",
+   "group": "door",
+   "kind": "bought",
+   "material": "stainless_rod",
+   "look": "stainless_bright",
+   "color": "#D2D4D6",
+   "moves_with_door": true,
+   "note": "1/8 inch 304 blind rivets. Inspect the inside of the door before drilling",
+   "box": [
+    [
+     -60.703,
+     -1.917,
+     109.047
+    ],
+    [
+     60.703,
+     6.302,
+     115.453
+    ]
+   ]
+  },
+  {
+   "name": "door_plate_text",
+   "mesh": "door__door_plate_text.stl",
+   "group": "door",
+   "kind": "print",
+   "material": "ink_black",
+   "look": "ink_black",
+   "color": "#141414",
+   "moves_with_door": true,
+   "note": "Engraved and filled",
+   "box": [
+    [
+     -52.3,
+     -0.975,
+     102.05
+    ],
+    [
+     52.3,
+     -0.904,
+     122.45
+    ]
+   ]
+  }
+ ]
+}

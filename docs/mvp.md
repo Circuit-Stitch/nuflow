@@ -29,16 +29,17 @@ Only the first solder alloy is needed for this list. Validate each other alloy b
 
 ## Blockers
 
-| Blocker                        | Blocks                                 | Next action                                                           |
-|--------------------------------|----------------------------------------|-----------------------------------------------------------------------|
-| Oven not inspected             | Sizing of safety parts, all oven work  | Photograph the label, the inside and the wiring when it arrives       |
-| No high-limit thermostat found | Heater power                           | Find a manual-reset part that trips at 288-300 °C, rated 15 A or more |
-| No watchdog circuit            | Heater power                           | Design it, then build it on perfboard                                 |
-| No reviewer for mains wiring   | First mains power                      | Find a qualified person now                                           |
-| Control board pins unverified  | Wiring of SSR, watchdog and sensors    | Trace the board with a multimeter, unplugged                          |
-| Three board channels missing   | Profiling                              | Finish the thermocouple reader                                        |
-| No firmware                    | Everything after the oven heating test | Follow the work order in [firmware.md](firmware.md)                   |
-| Solder alloy not chosen        | Final profile                          | Choose the paste for the first boards                                  |
+| Blocker                         | Blocks                                 | Next action                                                                                                    |
+|---------------------------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| Oven not inspected              | Sizing of safety parts, all oven work  | Photograph the label, the inside and the wiring when it arrives                                                |
+| No high-limit thermostat chosen | Heater power                           | Confirm the Selco CAP-MR-572-B, or find another manual-reset part that trips at 288-300 °C, rated 15 A or more |
+| No watchdog circuit             | Heater power                           | Design it, then build it on perfboard                                                                          |
+| No contactor state detector     | Heater power                           | Design an isolated 120 VAC detector for `PC15`                                                                 |
+| No reviewer for mains wiring    | First mains power                      | Find a qualified person now                                                                                    |
+| Control board pins unverified   | Wiring of SSR, watchdog and sensors    | Trace the board with a multimeter, unplugged                                                                   |
+| Three board channels missing    | Profiling                              | Finish the thermocouple reader                                                                                 |
+| No firmware                     | Everything after the oven heating test | Follow the work order in [firmware.md](firmware.md)                                                            |
+| Solder alloy not chosen         | Final profile                          | Choose the paste for the first boards                                                                           |
 
 These are not blockers: the reference board, profiles for the other two alloys, a spare SSR and a 250 x 200 mm even area.
 
@@ -103,10 +104,10 @@ A recipe is valid for boards with similar size and mass. Check a very different 
 
 Get a decision before starting any of these.
 
-| Item                             | Effect                                                                                     |
-|----------------------------------|--------------------------------------------------------------------------------------------|
-| Safety parts and enclosure       | Not priced. Likely the largest cost after the oven. Price them after the oven is inspected |
-| Oven that fails the heating test | Needs insulation or extra heaters, a second SSR and a new wiring review                    |
-| New control board                | Adds a design and fabrication cycle. Use only if the pin trace fails                       |
-| Even area of 250 x 200 mm        | `large_board` needs less. Do not rework the oven only to reach this size                    |
-| Second and third alloy           | Each needs its own profiling runs. Wait for a board that needs it                          |
+| Item                              | Effect                                                                                     |
+|-----------------------------------|--------------------------------------------------------------------------------------------|
+| Safety parts and electronics tray | Not priced. Likely the largest cost after the oven. Price them after the oven is inspected |
+| Oven that fails the heating test  | Needs insulation or extra heaters, a second SSR and a new wiring review                    |
+| New control board                 | Adds a design and fabrication cycle. Use only if the pin trace fails                       |
+| Even area of 250 x 200 mm         | `large_board` needs less. Do not rework the oven only to reach this size                    |
+| Second and third alloy            | Each needs its own profiling runs. Wait for a board that needs it                          |

@@ -19,19 +19,19 @@ Prices are estimates unless a source is linked. Prices were checked on 2026-12-3
 
 ## Buy now
 
-| Part                                   | Qty | Specification                                                                                                                                                               | Estimate    |
-|----------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                  | $24.97      |
-| SSR heatsink                           | 1   | Schneider SSP1HP08: panel mount, 72 x 60 x 60 mm, rated 0.82 °C/W. Mount with the fins vertical. DigiKey 4008-SSP1HP08-ND                                                   | $13.36      |
-| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                            | $14.95      |
-| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND | $15.17 each |
-| Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                        | $10         |
-| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                 | $48.91      |
-| I2C level shifter                      | 1   | Bidirectional, 3.3 V to 5 V. Candidate: Adafruit 757                                                                                                                        | $4          |
-| START and STOP buttons                 | 2   | Momentary, normally open, panel mount                                                                                                                                       | Not priced  |
-| USB isolator                           | 1   | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side                                         | $35         |
+| Part                                   | Qty | Specification                                                                                                                                                                                                                                         | Estimate    |
+|----------------------------------------|-----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| Solid state relay (SSR)                | 1   | Schneider SSP1A125BDT: 25 A, zero-cross, 3-32 VDC input, thermal pad included. DigiKey 4008-SSP1A125BDT-ND                                                                                                                                            | $24.97      |
+| SSR plate                              | 1   | Aluminum, 150 x 210 x 6 mm, with two finned blocks, 135 x 50 x 25 mm. It mounts inside the oven body. See [enclosure/SPEC.md](../enclosure/SPEC.md). Buy it after the oven is measured. Do not buy the Schneider SSP1HP08 heatsink, which is too tall | Not priced  |
+| Test reader board (not a thermocouple) | 1   | Adafruit 269: MAX31855K, type K. Used for the oven heating test and early firmware. Power `Vin` from 3.3 V. DigiKey 1528-1000-ND                                                                                                                      | $14.95      |
+| Thermocouples                          | 4   | Labfacility XE-3586-001: type K, 0.3 mm wire (about 28 AWG), fiberglass, bare bead, 1 m, 350 °C, mini plug. Three for the reader and one spare. DigiKey 5425-XE-3586-001-ND                                                                           | $15.17 each |
+| Air thermocouple                       | 1   | Adafruit 270: type K, 24 AWG, glass braid, bare bead and bare wire ends, 1 m, 500 °C                                                                                                                                                                  | $10         |
+| Thermocouple sockets                   | 1   | Omega PCC-SMP-K-5: pack of five for the reader. DigiKey 5880-PCC-SMP-K-5-ND                                                                                                                                                                           | $48.91      |
+| I2C level shifter                      | 1   | Bidirectional, 3.3 V to 5 V. Candidate: Adafruit 757                                                                                                                                                                                                  | $4          |
+| START and STOP buttons                 | 2   | Momentary, normally open, panel mount                                                                                                                                                                                                                 | Not priced  |
+| USB isolator                           | 1   | Adafruit 2107: ADuM4160, set to full speed. For logging on mains power. Use a USB cable with the 5 V wire cut on the BlackPill side                                                                                                                   | $35         |
 
-The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heatsink rises about 15 °C at its rated 0.82 °C/W. The data sheet does not give the airflow for that rating, so plan for 2-2.5 °C/W in still air, or a rise of 36-45 °C. Measure it during tuning.
+The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The plate is estimated at 54 °C at 15 A, or 78 °C with weak fans and a small air leak. The 70 °C thermostat would stop the run in the second case. Measure the plate during tuning.
 
 ### Thermocouples and reader
 
@@ -48,7 +48,6 @@ The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heats
 | Part                              | Decision                                                             |
 |-----------------------------------|----------------------------------------------------------------------|
 | Second SSR                        | Optional spare. A failure stops the oven until a replacement arrives |
-| Second heatsink                   | Do not buy                                                           |
 | Reference board mounting hardware | Wait until the reference board is used                               |
 | More display modules              | Do not buy                                                           |
 
@@ -56,22 +55,25 @@ The SSR makes about 1.2 W of heat per amp. At 15 A that is about 18 W. The heats
 
 The oven draws 12 A. Confirm that on its rating label before buying these parts.
 
-| Part                   | Qty | Specification                                                                                                                      |
-|------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------|
-| Contactor              | 1   | 30 A contacts, 120 VAC coil, with an auxiliary contact. Candidate: ABB DP30C2P-1. Confirm its auxiliary contacts in the data sheet |
-| High-limit thermostat  | 1   | Manual reset, normally closed, 288-300 °C (550-572 °F), rated for at least 15 A at 120 VAC. No part found yet                      |
-| Emergency stop         | 1   | Latching, normally closed contact, 120 VAC                                                                                         |
-| Door switch bracket    | 1   | Grounded metal. Holds both Z-15GQ-B switches outside the chamber, with a cover over the 120 VAC terminals                          |
-| Electronics thermostat | 1   | Normally closed, opens at 70 °C, 120 VAC. Candidate: Honeywell 2455RM-90820468, manual reset                                       |
-| Safety relay           | 1   | 5 V coil, contact rated for the contactor coil                                                                                     |
-| Main fuse or breaker   | 1   | 15 A                                                                                                                               |
-| Control fuse           | 1   | 1 A, for the control board and contactor coil                                                                                      |
-| Fan fuse               | 1   | Sized from the fan's label                                                                                                         |
-| Wire                   | -   | 12 AWG for heater current. 250 °C or higher near the chamber                                                                       |
-| Insulation             | -   | Ceramic fiber or aerogel blanket, sealed behind foil or sheet metal                                                                |
-| Baffle                 | 1   | Stainless or aluminized steel. No galvanized steel                                                                                 |
-| Board rails            | 2   | Stainless, adjustable width                                                                                                        |
-| Electronics enclosure  | 1   | Grounded metal, vented, separated from the chamber by an air gap                                                                   |
+| Part                     | Qty | Specification                                                                                                                                                                                               |
+|--------------------------|-----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Contactor                | 1   | Two normally open 30 A poles, 120 VAC coil. Candidate: Finder 66.82.8.120.4300. No stock was found, so ask a distributor. The second pole feeds the contactor state detector. The ABB DP30C2P-1 is too tall |
+| Contactor state detector | 1   | 120 VAC input, isolated 3.3 V output. Not designed                                                                                                                                                          |
+| High-limit thermostat    | 1   | Manual reset, normally closed, 288-300 °C (550-572 °F), rated for at least 15 A at 120 VAC. Candidate: Selco CAP-MR-572-B. Not confirmed                                                                    |
+| Emergency stop           | 1   | Latching, normally closed contact, 120 VAC, finger-safe terminals. 30 mm head                                                                                                                               |
+| Door switch bracket      | 1   | Grounded metal. Holds both Z-15GQ-B switches outside the chamber, with a cover over the 120 VAC terminals                                                                                                   |
+| Electronics thermostat   | 1   | Normally closed, opens at 70 °C, 120 VAC, automatic reset. Candidate: Honeywell 2455R 82-195 L70C. Not confirmed                                                                                            |
+| Safety relay             | 1   | 5 V coil, contact rated for the contactor coil                                                                                                                                                              |
+| Main fuse or breaker     | 1   | 15 A                                                                                                                                                                                                        |
+| Control fuse             | 1   | 1 A, for the control board and contactor coil                                                                                                                                                               |
+| Fan fuse                 | 1   | Sized from the fan's label                                                                                                                                                                                  |
+| Wire                     | -   | 12 AWG for heater current. 250 °C or higher near the chamber                                                                                                                                                |
+| Insulation               | -   | Ceramic fiber or aerogel blanket, sealed behind foil or sheet metal                                                                                                                                         |
+| Baffle                   | 1   | Stainless or aluminized steel. No galvanized steel                                                                                                                                                          |
+| Board rails              | 2   | Stainless, adjustable width                                                                                                                                                                                 |
+| Electronics tray         | 1   | Grounded metal tray, divider and heat shield inside the oven body. See [enclosure/README.md](../enclosure/README.md)                                                                                        |
+| Cooling fans             | 2   | Noctua NF-A4x20 5V. They pull room air across the electronics and the SSR plate                                                                                                                             |
+| Low-voltage wire sleeve  | -   | 600 V, 200 °C. For low-voltage wires on the mains side                                                                                                                                                      |
 
 ## Oven
 

@@ -9,7 +9,7 @@ flowchart LR
     L[Line in] --> SW[Main switch] --> F[Main fuse]
     F --> K[Contactor]
     K --> HL[High-limit thermostat<br/>manual reset]
-    HL --> SSR[SSR on heatsink]
+    HL --> SSR[SSR on aluminum plate]
     SSR --> H[Heater]
     H --> N[Neutral]
     F --> FF[Fan fuse] --> FAN[Convection fan] --> N
@@ -29,6 +29,10 @@ flowchart LR
 
 The safety relay closes only while the watchdog circuit receives pulses from the firmware. A stopped or steady signal opens the relay.
 
+The electronics thermostat closes again as it cools, at about 55 °C. The firmware must latch a fault when the contactor opens during a run. The contactor then stays open until a person clears the fault.
+
+The contactor has no auxiliary contact. Its second pole feeds an isolated detector, which tells the firmware the contactor state. The detector is not designed yet. The heater must not be powered without it.
+
 The watchdog circuit is not designed yet. The heater must not be powered without it.
 
 The control task makes each pulse in software. A hardware timer must not make the pulses, because a timer keeps running after a firmware crash.
@@ -43,6 +47,7 @@ The control task makes each pulse in software. A hardware timer must not make th
 | Contactor welds shut                              | High-limit thermostat, SSR                      | No             |
 | Door opens                                        | Door switch 1, contactor                        | No             |
 | Electronics overheat                              | Electronics thermostat, contactor               | No             |
+| Electronics thermostat closes again after a trip  | Latched firmware fault, safety relay            | Yes            |
 | Thermocouple breaks or falls off                  | Firmware fault, contactor                       | Yes            |
 | Air thermocouple reads low                        | Second air sensor and heating checks, contactor | Yes            |
 | Air thermocouple reads low and firmware misses it | High-limit thermostat                           | No             |
@@ -66,7 +71,7 @@ These uses come from the [Gaggiuino BlackPill source](https://github.com/Zer0-bi
 | PB12       | Steam valve relay   | Watchdog pulse                                         |
 | PB13       | Steam boiler relay  | Spare, for a second heater SSR                         |
 | PC14       | Brew switch         | Door state, from door switch 2                         |
-| PC15       | Steam switch        | Contactor state, auxiliary contact                     |
+| PC15       | Steam switch        | Contactor state, from an isolated 120 VAC detector     |
 | PB10, PB14 | None listed         | Unused                                                 |
 | PB15       | Water sensor        | Unused                                                 |
 | PA4, PB1   | None listed         | Unused                                                 |
@@ -100,7 +105,7 @@ The front panel wiring is provisional. The display and adapter work with a Pico 
 - Match adapter wires by signal name. Its J2 pin order differs from the encoder's STEMMA QT connector.
 - Leave display pin 15 open.
 - Do not close the encoder's A1 address jumper. It selects 0x38, the display's address.
-- The lit display and its boost converter draw 0.635 A from 5 V. The control board supply is rated 2 A.
+- The lit display and its boost converter draw 0.635 A from 5 V. The two cooling fans add up to 0.2 A. The total estimate is 1.14 A, and the control board supply is rated 2 A.
 
 Check these before relying on the panel:
 
@@ -131,9 +136,10 @@ Two Omron Z-15GQ-B switches sit side by side. The closed door presses both plung
 
 ## Construction rules
 
-- Ground the oven shell, the baffle, the enclosure and the SSR heatsink.
+- Ground the oven shell, the front and rear panels, the baffle, the electronics tray, the divider, the heat shield, the ledges, the SSR plate, both rear adapter plates, the exhaust grille and the door switch bracket and cover. Mask the powder coat at each ground point.
 - Plug the oven into a GFCI-protected outlet.
-- Keep mains and low-voltage wires apart.
+- Keep mains and low-voltage wires apart. A low-voltage wire that must cross the mains side needs a second sleeve rated 600 V and 200 °C. Tie it at least 10 mm from mains terminals.
+- The contactor is not an isolator. Unplug the oven before service.
 - Use crimped terminals for mains. Do not rely on solder joints.
 - Use strain relief on the power cord.
 - Put the thermostat bulb in the air stream near the elements. It must not touch them.
@@ -150,16 +156,17 @@ Logging during a run needs the isolator. Keep its 5 V output disconnected from t
 
 Use a 60-100 W incandescent lamp in place of the heater. Every check must pass.
 
-| Check                                                        | Pass                                               |
-|--------------------------------------------------------------|----------------------------------------------------|
-| Ground resistance from the plug to each metal part           | Under 0.1 Ω                                        |
-| Press the emergency stop                                     | Lamp goes off and stays off                        |
-| Open the door                                                | Lamp goes off. Closing it does not restart the run |
-| Halt the firmware with a debugger                            | Contactor opens within 1 second                    |
-| Hold the watchdog pin high, then low                         | Contactor stays open                               |
-| Reset the BlackPill                                          | Contactor opens                                    |
-| Unplug each required thermocouple in turn, in both run types | Contactor opens and the fault shows                |
-| Bypass the SSR                                               | Lamp turns on only with the contactor closed       |
-| Open the high-limit thermostat circuit                       | Lamp goes off                                      |
+| Check                                                               | Pass                                                   |
+|---------------------------------------------------------------------|--------------------------------------------------------|
+| Ground resistance from the plug to each metal part                  | Under 0.1 Ω                                            |
+| Press the emergency stop                                            | Lamp goes off and stays off                            |
+| Open the door                                                       | Lamp goes off. Closing it does not restart the run     |
+| Halt the firmware with a debugger                                   | Contactor opens within 1 second                        |
+| Hold the watchdog pin high, then low                                | Contactor stays open                                   |
+| Reset the BlackPill                                                 | Contactor opens                                        |
+| Unplug each required thermocouple in turn, in both run types        | Contactor opens and the fault shows                    |
+| Bypass the SSR                                                      | Lamp turns on only with the contactor closed           |
+| Open the high-limit thermostat circuit                              | Lamp goes off                                          |
+| Open the electronics thermostat circuit during a run, then close it | Lamp goes off and stays off until the fault is cleared |
 
 After the heater is connected, bypass the SSR once and confirm that the high-limit thermostat trips near its rated temperature. Use an empty oven, stay beside it, and cut power by hand if the air reaches 320 °C.

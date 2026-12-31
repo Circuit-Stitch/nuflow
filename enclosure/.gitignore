@@ -1,0 +1,14 @@
+# Caches and temporary files
+__pycache__/
+*.pyc
+.layout.tmp
+.measured.tmp
+.DS_Store
+
+# FreeCAD and Blender backups
+*.FCBak
+*.blend1
+
+# Preview renders and per-module test builds. make.sh writes them again.
+renders/preview/
+build/

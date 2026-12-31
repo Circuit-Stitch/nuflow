@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492.400mm" height="102.200mm" viewBox="0 0 492.400 102.200">
+<title>NUFLOW front panel hole template, true size, seen from the front</title>
+<g fill="none" stroke="#0059CC" stroke-width="0.15" stroke-dasharray="1.2 0.8">
+<rect x="74.700" y="15.100" width="212.000" height="44.200" rx="0.000"/>
+<rect x="85.700" y="23.825" width="190.000" height="26.750" rx="0.000"/>
+<rect x="178.800" y="50.575" width="3.800" height="6.500" rx="0.000"/>
+<rect x="99.200" y="31.000" width="163.000" height="12.400" rx="0.000"/>
+<circle cx="78.100" cy="29.200" r="1.600"/>
+<path stroke-width="0.08" d="M72.500 29.200h11.200M78.100 23.600v11.200"/>
+<circle cx="283.300" cy="29.200" r="1.600"/>
+<path stroke-width="0.08" d="M277.700 29.200h11.200M283.300 23.600v11.200"/>
+<rect x="276.800" y="22.700" width="13.000" height="27.000" rx="0.000"/>
+<rect x="280.600" y="41.500" width="5.400" height="3.400" rx="1.700"/>
+</g>
+<g fill="none" stroke="#000" stroke-width="0.15" stroke-dasharray="none">
+<rect x="10.000" y="10.000" width="472.400" height="52.200" rx="0.000"/>
+<rect x="94.700" y="27.700" width="172.000" height="19.000" rx="2.000"/>
+<circle cx="18.000" cy="55.200" r="1.700"/>
+<path stroke-width="0.08" d="M12.300 55.200h11.400M18.000 49.500v11.400"/>
+<circle cx="18.000" cy="55.200" r="3.360"/>
+<path stroke-width="0.08" d="M10.640 55.200h14.720M18.000 47.840v14.720"/>
+<circle cx="18.000" cy="17.000" r="1.700"/>
+<path stroke-width="0.08" d="M12.300 17.000h11.400M18.000 11.300v11.400"/>
+<circle cx="18.000" cy="17.000" r="3.360"/>
+<path stroke-width="0.08" d="M10.640 17.000h14.720M18.000 9.640v14.720"/>
+<circle cx="474.400" cy="55.200" r="1.700"/>
+<path stroke-width="0.08" d="M468.700 55.200h11.400M474.400 49.500v11.400"/>
+<circle cx="474.400" cy="55.200" r="3.360"/>
+<path stroke-width="0.08" d="M467.040 55.200h14.720M474.400 47.840v14.720"/>
+<circle cx="474.400" cy="17.000" r="1.700"/>
+<path stroke-width="0.08" d="M468.700 17.000h11.400M474.400 11.300v11.400"/>
+<circle cx="474.400" cy="17.000" r="3.360"/>
+<path stroke-width="0.08" d="M467.040 17.000h14.720M474.400 9.640v14.720"/>
+<circle cx="78.100" cy="29.200" r="1.575"/>
+<path stroke-width="0.08" d="M72.525 29.200h11.150M78.100 23.625v11.150"/>
+<circle cx="283.300" cy="43.200" r="1.575"/>
+<path stroke-width="0.08" d="M277.725 43.200h11.150M283.300 37.625v11.150"/>
+<circle cx="303.400" cy="40.200" r="3.600"/>
+<path stroke-width="0.08" d="M295.800 40.200h15.200M303.400 32.600v15.200"/>
+<circle cx="343.400" cy="40.200" r="8.100"/>
+<path stroke-width="0.08" d="M331.300 40.200h24.200M343.400 28.100v24.200"/>
+<circle cx="375.400" cy="40.200" r="8.100"/>
+<path stroke-width="0.08" d="M363.300 40.200h24.200M375.400 28.100v24.200"/>
+<circle cx="435.400" cy="36.100" r="11.250"/>
+<path stroke-width="0.08" d="M420.150 36.100h30.500M435.400 20.850v30.500"/>
+<circle cx="409.662" cy="36.100" r="2.057"/>
+<path stroke-width="0.08" d="M403.605 36.100h12.115M409.662 30.043v12.115"/>
+</g>
+<path fill="none" stroke="#000" stroke-width="0.15" d="M10.0 80.2h100M10.0 80.2v-3M20.0 80.2v-3M30.0 80.2v-3M40.0 80.2v-3M50.0 80.2v-3M60.0 80.2v-3M70.0 80.2v-3M80.0 80.2v-3M90.0 80.2v-3M100.0 80.2v-3M110.0 80.2v-3"/>
+<text x="113.0" y="80.2" font-family="Helvetica" font-size="3.5">100 mm. Print at 100% and check this bar</text>
+</svg>

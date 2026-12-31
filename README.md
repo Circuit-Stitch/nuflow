@@ -34,6 +34,7 @@ Nuflow is a solder reflow oven for assembling Circuit Stitch boards in house. It
 | [docs/wiring-and-safety.md](docs/wiring-and-safety.md) | Mains wiring, pin map, safety and checks     |
 | [docs/firmware.md](docs/firmware.md)                   | Firmware structure, faults and profiles      |
 | [pcb/README.md](pcb/README.md)                         | Circuit boards, their status and order files |
+| [enclosure/README.md](enclosure/README.md)             | 3D model, sheet metal files and renders      |
 
 ## Next steps
 
@@ -50,3 +51,4 @@ The plan and the blockers are in [docs/mvp.md](docs/mvp.md). The first three act
 - Confirm the encoder board and test it on one I2C bus with the display.
 - Confirm the control board version and pin map.
 - Design the watchdog circuit.
+- Design the contactor state detector.

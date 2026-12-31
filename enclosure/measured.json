@@ -1,0 +1,13 @@
+{
+  "VFD_BOARD": [212.0, 44.2, 1.6],
+  "VFD_HOLE_D": 3.2,
+  "VFD_HOLE_IN": 3.4,
+  "VFD_HOLE_DOWN": 14.1,
+  "VFD_SPAN": 163.0,
+  "VFD_GLASS": [190.0, 26.75],
+  "VFD_NUB": [3.8, 6.5],
+  "VFD_NUB_Y": 4.0,
+  "VFD_FRONT": 15.5,
+  "VFD_T2_H": 16.2,
+  "VFD_C19_H": 13.3
+}
