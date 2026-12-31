@@ -10,11 +10,13 @@ This board reads three thermocouples and sends the temperatures to the controlle
 
 | Channel | Printed label | Socket | Chip | Chip select |
 |---------|---------------|--------|------|-------------|
-| 1       | LIGHT         | J101   | U101 | CS_1        |
-| 2       | MEDIUM        | J201   | U201 | CS_2        |
-| 3       | HEAVY         | J301   | U301 | CS_3        |
+| 1       | TC 1          | J101   | U101 | CS_1        |
+| 2       | TC 2          | J201   | U201 | CS_2        |
+| 3       | TC 3          | J301   | U301 | CS_3        |
 
-The printed labels are the zone names of the optional [reference board](../ref_zones.md). They do not affect other uses. During profiling, channel 1 is the hottest place, 2 is the center and 3 is the coldest. In production, channel 1 is a second air sensor.
+The front of the board has the printed labels. The back has only the channel numbers. Any channel can measure any type K thermocouple.
+
+In Nuflow, the channels have fixed uses. During profiling with the optional [reference board](../ref_zones.md), channel 1 is the hottest place, 2 is the center and 3 is the coldest. In production, channel 1 is a second air sensor.
 
 Each channel has the same parts:
 
