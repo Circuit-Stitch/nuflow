@@ -20,12 +20,14 @@ Only the first solder alloy is needed for this list. Validate each other alloy b
 
 ## Sample boards
 
-| Board             | Size           | Layers | Sides with parts | Use                                          |
-|-------------------|----------------|--------|------------------|----------------------------------------------|
-| `small_board` | 30 x 80 mm | 2 | Top | First reflow runs |
-| `large_board` | 170 x 100 mm | 4 to 8 | One | Representative assembly for characterization |
+The plan uses two generic board sizes. They stand in for the real boards.
 
-- Check the reflow limits of every part before the first run.
+| Board         | Size         | Layers | Sides with parts | Use                                          |
+|---------------|--------------|--------|------------------|----------------------------------------------|
+| `small_board` | 30 x 80 mm   | 2      | Top              | First reflow runs                            |
+| `large_board` | 170 x 100 mm | 4 to 8 | One              | Representative assembly for characterization |
+
+Check the reflow limits of every part before the first run. Some LEDs allow only two reflows and are moisture sensitive.
 
 ## Blockers
 
@@ -39,7 +41,7 @@ Only the first solder alloy is needed for this list. Validate each other alloy b
 | Control board pins unverified   | Wiring of SSR, watchdog and sensors    | Trace the board with a multimeter, unplugged                                                                   |
 | Three board channels missing    | Profiling                              | Finish the thermocouple reader                                                                                 |
 | No firmware                     | Everything after the oven heating test | Follow the work order in [firmware.md](firmware.md)                                                            |
-| Solder alloy not chosen         | Final profile                          | Choose the paste for the first boards                                                                           |
+| Solder alloy not chosen         | Final profile                          | Choose the paste for the first boards                                                                          |
 
 These are not blockers: the reference board, profiles for the other two alloys, a spare SSR and a 250 x 200 mm even area.
 
@@ -109,5 +111,5 @@ Get a decision before starting any of these.
 | Safety parts and electronics tray | Not priced. Likely the largest cost after the oven. Price them after the oven is inspected |
 | Oven that fails the heating test  | Needs insulation or extra heaters, a second SSR and a new wiring review                    |
 | New control board                 | Adds a design and fabrication cycle. Use only if the pin trace fails                       |
-| Even area of 250 x 200 mm         | `large_board` needs less. Do not rework the oven only to reach this size                    |
+| Even area of 250 x 200 mm         | `large_board` needs less. Do not rework the oven only to reach this size                   |
 | Second and third alloy            | Each needs its own profiling runs. Wait for a board that needs it                          |

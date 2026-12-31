@@ -84,13 +84,13 @@ The oven draws 12 A. Confirm that on its rating label before buying these parts.
 
 The oven is an Avantco CO-14. Its interior is 356 x 292 x 216 mm (W x D x H), from the manual. The fan is at the rear. The element layout, the wiring and the heating rate are not known yet.
 
-| Item          | Value                                                                   |
-|---------------|-------------------------------------------------------------------------|
+| Item          | Value                                                                  |
+|---------------|------------------------------------------------------------------------|
 | Interior      | At least 300 x 250 x 150 mm (W x D x H). `large_board` is 170 x 100 mm |
-| Power         | 1400-1800 W at 120 V                                                    |
-| Fan           | Built-in convection fan                                                 |
-| Controls      | Mechanical knobs. These are easier to bypass than a digital board       |
-| Interior face | Bare or aluminized metal. No nonstick coating                           |
+| Power         | 1400-1800 W at 120 V                                                   |
+| Fan           | Built-in convection fan                                                |
+| Controls      | Mechanical knobs. These are easier to bypass than a digital board      |
+| Interior face | Bare or aluminized metal. No nonstick coating                          |
 
 ### Heating test
 
